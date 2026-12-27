@@ -31,4 +31,10 @@ Newest entry first. Record what was done, what was measured, and what went wrong
 - Open problem: at the end the follower's `wrist_roll` was held about 17 degrees short of the
   leader, and reached 46 C while the other motors stayed at 35 to 40 C. Check for a tight cable
   or the claw touching something before the next run.
-- Next: fix the wrist, check the direction of every joint, then run `teleop` at full speed.
+- After freeing the wrist, `teleop-slow` ran for 13.6 minutes at 59.6 Hz with no errors. The
+  follower's wrist tracked the leader again, and teleoperation was reported fine by hand test.
+  Each loop needs about 3.1 ms of its 16.7 ms.
+- To check first next time: the follower's wrist looked tilted compared with the leader's.
+  Find out whether it is `wrist_roll` (twist) or `wrist_flex` (up and down), then recalibrate.
+- Next: run `teleop` at full speed, check motor temperatures afterwards, then pick up the cube
+  and place it in the box by teleoperation.

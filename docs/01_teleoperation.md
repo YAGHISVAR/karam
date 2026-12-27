@@ -152,12 +152,12 @@ Fold the follower down to rest, then press Ctrl+C to stop.
 
 ## Done when
 
-- [ ] All 6 motors answer on both arms
-- [ ] Both arms are calibrated
-- [ ] Every follower joint matches the leader's direction and pose
+- [x] All 6 motors answer on both arms
+- [x] Both arms are calibrated
+- [x] Every follower joint matches the leader's direction and pose
 - [ ] Teleoperation runs for 5 minutes without an error or a hot motor (run `check` after)
 - [ ] The cube can be picked up and put in the box by teleoperation
-- [ ] The loop rate shown on screen is written in the [progress log](progress_log.md)
+- [x] The loop rate shown on screen is written in the [progress log](progress_log.md)
 
 ## Problems
 
@@ -168,6 +168,8 @@ Fold the follower down to rest, then press Ctrl+C to stop.
 | Port is busy just after plugging in | Wait 20 seconds and retry. |
 | No motor answers | Check the power supply. On a Waveshare board, set both jumpers to `B` (USB). |
 | Motors stop answering partway along the arm | Reseat the 3-pin cable before the first missing motor. |
+| One motor drops out only when the motors are powered | Replace the 3-pin cable leading to it; reseating may not be enough. |
+| `error -71` in `journalctl -k`, or the board is not detected | Replace the USB cable. |
 | Follower is offset from the leader | Recalibrate both arms from the same middle pose. |
 | Asked to calibrate when starting teleoperation | The motor and saved values differ. Press Enter to use the saved file. |
 | Follower lags or sags in `teleop-slow` | Expected, because its steps are limited. |
