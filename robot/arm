@@ -1,0 +1,104 @@
+#!/usr/bin/env bash
+# One entry point for the SO-101 leader and follower arms.
+set -euo pipefail
+
+usage() {
+    cat <<'HELP'
+Usage: robot/arm <command>
+
+Set up, in this order (<arm> is "leader" or "follower"):
+  find <arm>        Save the USB port of <arm>. Plug in only that arm first.
+  check <arm>       Check that all 6 motors answer. Moves nothing.
+  ids <arm>         Give each motor its ID, one motor at a time. Needed once per arm.
+  calibrate <arm>   Record the middle and range of every joint.
+
+Run:
+  teleop-slow       Follower copies the leader, with limited steps. Use this first.
+  teleop            Follower copies the leader at full speed.
+  teleop-view       Full speed, with live joint plots.
+
+Extra options go to LeRobot, e.g. robot/arm teleop --teleop_time_s=30
+HELP
+}
+die() { echo "Error: $*" >&2; exit 1; }
+
+here="$(dirname "$(readlink -f "$0")")"
+bin="$here/../venvs/so101/bin"
+unset PYTHONPATH   # ROS 2 Humble puts Python 3.10 packages here
+
+check_arm_name() {
+    case "${1:-}" in leader|follower) ;; *) die 'say which arm: "leader" or "follower"' ;; esac
+}
+
+# Print the /dev/ttyACM* device currently behind the saved port of an arm.
+port_of() {
+    local file="$here/ports/$1" link
+    [ -f "$file" ] || die "no saved port for the $1. Plug in only the $1 and run: robot/arm find $1"
+    link="$(cat "$file")"
+    [ -e "$link" ] || die "the $1 is not plugged in (expected $link)"
+    [ -r "$link" ] && [ -w "$link" ] || die "no permission for $link. Run: sudo usermod -aG dialout $USER, then restart the computer"
+    readlink -f "$link"
+}
+
+find_port() {
+    local ports=()
+    shopt -s nullglob
+    ports=(/dev/serial/by-id/*)
+    [ "${#ports[@]}" -gt 0 ] || die "no USB serial device found. Check the USB cable (it must carry data) and board power"
+    [ "${#ports[@]}" -eq 1 ] || die "found ${#ports[@]} serial devices. Leave only the $1 plugged in: ${ports[*]}"
+    local other=leader; [ "$1" = leader ] && other=follower
+    if [ -f "$here/ports/$other" ] && [ "$(cat "$here/ports/$other")" = "${ports[0]}" ]; then
+        die "this board is already saved as the $other. If that is wrong, delete robot/ports/$other and retry"
+    fi
+    mkdir -p "$here/ports"
+    echo "${ports[0]}" > "$here/ports/$1"
+    echo "Saved the $1: ${ports[0]}"
+}
+
+# Fill "args" with LeRobot's options for one arm.
+arm_args() {
+    local port kind=robot
+    [ "$1" = leader ] && kind=teleop
+    port="$(port_of "$1")"
+    args+=("--$kind.type=so101_$1" "--$kind.port=$port" "--$kind.id=$1"
+           "--$kind.calibration_dir=$here/calibration")
+}
+
+teleop() {
+    local arm
+    for arm in leader follower; do
+        [ -f "$here/calibration/$arm.json" ] || die "the $arm is not calibrated. Run: robot/arm calibrate $arm"
+    done
+    arm_args follower
+    arm_args leader
+    exec "$bin/lerobot-teleoperate" "${args[@]}" "$@"
+}
+
+command="${1:-help}"
+[ $# -gt 0 ] && shift
+args=()
+
+case "$command" in
+    help|-h|--help) usage; exit ;;
+    find) check_arm_name "${1:-}"; find_port "$1"; exit ;;
+    check|ids|calibrate|teleop|teleop-slow|teleop-view) ;;
+    *) usage >&2; die "unknown command: $command" ;;
+esac
+
+[ -x "$bin/python" ] || die "LeRobot is not installed. Run: robot/install.sh"
+
+case "$command" in
+    check|ids|calibrate)
+        check_arm_name "${1:-}"
+        arm="$1"; shift
+        arm_args "$arm"
+        case "$command" in
+            check)     exec "$bin/python" "$here/check_motors.py" "$(port_of "$arm")" ;;
+            ids)       exec "$bin/lerobot-setup-motors" "${args[@]}" "$@" ;;
+            calibrate) exec "$bin/lerobot-calibrate" "${args[@]}" "$@" ;;
+        esac ;;
+    # Each command may ask for at most 10 degrees (10 % for the gripper) from the present position.
+    teleop-slow) teleop --robot.max_relative_target=10.0 "$@" ;;
+    teleop)      teleop "$@" ;;
+    teleop-view) teleop --display_data=true "$@" ;;
+esac

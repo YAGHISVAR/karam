@@ -1,0 +1,8 @@
+# LeRobot 0.7.1 needs Python 3.12 or newer.
+# core_scripts: calibrate, teleoperate, record, live viewer. feetech: STS3215 servos.
+#
+# robot/pylock.toml holds the exact versions, resolved from this file with CPU PyTorch,
+# which is all the arms need. To update it, from the project folder:
+#   venvs/uv/uv pip compile --python venvs/so101/bin/python --torch-backend cpu \
+#       --format pylock.toml robot/requirements.txt -o robot/pylock.toml
+lerobot[core_scripts,feetech]==0.7.1

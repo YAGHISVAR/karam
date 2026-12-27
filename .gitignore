@@ -1,0 +1,7 @@
+venvs/
+__pycache__/
+*.pyc
+# Large generated files: keep these out of git
+data/
+outputs/
+runs/
