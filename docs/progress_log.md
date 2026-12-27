@@ -24,4 +24,11 @@ Newest entry first. Record what was done, what was measured, and what went wrong
 - The follower's `wrist_roll` zero was about half a turn off the leader's, because the wrists
   were turned differently in the two middle poses. Reset that one offset (-2032 to -118) with
   the wrists lined up by eye. All six joints then agreed within 6 degrees (or percent).
-- Next: connect both arms and run `teleop-slow`.
+- `teleop-slow` failed twice at start: the follower's gripper motor stopped answering when all
+  motors were powered. It worked after replacing the `wrist_roll` to `gripper` cable.
+- **First teleoperation:** `teleop-slow` ran for almost 4 minutes at 60 Hz (16.8 ms per loop)
+  without a communication error.
+- Open problem: at the end the follower's `wrist_roll` was held about 17 degrees short of the
+  leader, and reached 46 C while the other motors stayed at 35 to 40 C. Check for a tight cable
+  or the claw touching something before the next run.
+- Next: fix the wrist, check the direction of every joint, then run `teleop` at full speed.
