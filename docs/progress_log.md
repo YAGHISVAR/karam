@@ -21,4 +21,7 @@ Newest entry first. Record what was done, what was measured, and what went wrong
 - Leader travel is within 3 degrees of the follower on every ranged arm joint (240, 213, 197,
   209). The grippers differ (112 against 131 degrees) because the leader has a trigger; both
   are scaled to 0-100 %.
+- The follower's `wrist_roll` zero was about half a turn off the leader's, because the wrists
+  were turned differently in the two middle poses. Reset that one offset (-2032 to -118) with
+  the wrists lined up by eye. All six joints then agreed within 6 degrees (or percent).
 - Next: connect both arms and run `teleop-slow`.
