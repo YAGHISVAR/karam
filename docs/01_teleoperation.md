@@ -30,8 +30,7 @@ Give your user access to the USB serial ports:
 sudo usermod -aG dialout $USER
 ```
 
-Restart the computer for this to apply everywhere. To carry on without restarting, run
-`newgrp dialout` and keep using that same terminal.
+`robot/arm` works straight away. Other programs need a restart first.
 
 ## 2. Save the USB ports (once)
 

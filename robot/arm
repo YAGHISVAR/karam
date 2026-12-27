@@ -87,6 +87,12 @@ esac
 
 [ -x "$bin/python" ] || die "LeRobot is not installed. Run: robot/install.sh"
 
+# After "usermod -aG dialout", terminals lack the new group until the next restart.
+# sg starts this script again with the group, so any terminal works straight away.
+if ! id -nG | grep -qw dialout && id -nG "$(id -un)" | grep -qw dialout; then
+    exec sg dialout -c "$(printf '%q ' "$here/arm" "$command" "$@")"
+fi
+
 case "$command" in
     check|ids|calibrate)
         check_arm_name "${1:-}"
