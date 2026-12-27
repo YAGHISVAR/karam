@@ -17,4 +17,8 @@ Newest entry first. Record what was done, what was measured, and what went wrong
 - Follower calibrated. Measured travel: shoulder_pan 243, shoulder_lift 213, elbow_flex 197,
   wrist_flex 211, gripper 131 degrees. No joint's range crosses the encoder's 0/4095 jump.
 - Leader board `5C93150371` detected; its first motor answers at 5.2 V.
-- Next: set the leader's motor IDs, chain and calibrate it, then teleoperate.
+- Leader: all six motor IDs set, chained and calibrated. Runs at 5.2 V, 28 to 31 C.
+- Leader travel is within 3 degrees of the follower on every ranged arm joint (240, 213, 197,
+  209). The grippers differ (112 against 131 degrees) because the leader has a trigger; both
+  are scaled to 0-100 %.
+- Next: connect both arms and run `teleop-slow`.
