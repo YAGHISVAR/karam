@@ -6,9 +6,11 @@ Newest entry first. Record what was done, what was measured, and what went wrong
 
 - Created the project folder and the step 1 teleoperation guide and scripts.
 - Installed LeRobot 0.7.1 in `venvs/so101` (Python 3.12, CPU PyTorch).
-- Both SO-101 arms are assembled; the motors are not wired to the boards yet. Next: motor
-  IDs, wiring, calibration, teleoperation.
+- Both SO-101 arms are assembled; the motors were not wired to the boards at the start.
 - Follower board `5C93150371` was detected over USB, but no motor answered on it with two
   motors and two cables. A motor answered at once on board `5C93148422`, which is now the
   follower's. The first board still needs checking (jumpers, power) or replacing.
 - One USB cable was faulty: the laptop reported `error -71`.
+- Follower: all six motor IDs set and the motors chained. All six answer at about 12.2 V and
+  31 to 35 C. `shoulder_lift` was silent at first because of a loose 3-pin plug.
+- Next: calibrate the follower, then set the leader's motor IDs, chain and calibrate it.
