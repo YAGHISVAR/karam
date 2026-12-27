@@ -13,4 +13,6 @@ Newest entry first. Record what was done, what was measured, and what went wrong
 - One USB cable was faulty: the laptop reported `error -71`.
 - Follower: all six motor IDs set and the motors chained. All six answer at about 12.2 V and
   31 to 35 C. `shoulder_lift` was silent at first because of a loose 3-pin plug.
-- Next: calibrate the follower, then set the leader's motor IDs, chain and calibrate it.
+- Follower calibrated. Measured travel: shoulder_pan 243, shoulder_lift 213, elbow_flex 197,
+  wrist_flex 211, gripper 131 degrees. No joint's range crosses the encoder's 0/4095 jump.
+- Next: set the leader's motor IDs, chain and calibrate it, then teleoperate.
