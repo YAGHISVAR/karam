@@ -8,3 +8,7 @@ Newest entry first. Record what was done, what was measured, and what went wrong
 - Installed LeRobot 0.7.1 in `venvs/so101` (Python 3.12, CPU PyTorch).
 - Both SO-101 arms are assembled; the motors are not wired to the boards yet. Next: motor
   IDs, wiring, calibration, teleoperation.
+- Follower board `5C93150371` was detected over USB, but no motor answered on it with two
+  motors and two cables. A motor answered at once on board `5C93148422`, which is now the
+  follower's. The first board still needs checking (jumpers, power) or replacing.
+- One USB cable was faulty: the laptop reported `error -71`.
