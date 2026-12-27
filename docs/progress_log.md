@@ -9,10 +9,12 @@ Newest entry first. Record what was done, what was measured, and what went wrong
 - Both SO-101 arms are assembled; the motors were not wired to the boards at the start.
 - Follower board `5C93150371` was detected over USB, but no motor answered on it with two
   motors and two cables. A motor answered at once on board `5C93148422`, which is now the
-  follower's. The first board still needs checking (jumpers, power) or replacing.
+  follower's. The first board later worked on the leader with a 5 V supply, so the board is
+  fine; the cause of the earlier silence (jumpers or motor power) was not confirmed.
 - One USB cable was faulty: the laptop reported `error -71`.
 - Follower: all six motor IDs set and the motors chained. All six answer at about 12.2 V and
   31 to 35 C. `shoulder_lift` was silent at first because of a loose 3-pin plug.
 - Follower calibrated. Measured travel: shoulder_pan 243, shoulder_lift 213, elbow_flex 197,
   wrist_flex 211, gripper 131 degrees. No joint's range crosses the encoder's 0/4095 jump.
+- Leader board `5C93150371` detected; its first motor answers at 5.2 V.
 - Next: set the leader's motor IDs, chain and calibrate it, then teleoperate.
