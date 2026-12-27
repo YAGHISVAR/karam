@@ -38,3 +38,5 @@ Newest entry first. Record what was done, what was measured, and what went wrong
   Find out whether it is `wrist_roll` (twist) or `wrist_flex` (up and down), then recalibrate.
 - Next: run `teleop` at full speed, check motor temperatures afterwards, then pick up the cube
   and place it in the box by teleoperation.
+- Adopted the revised proposal: modules M0 to M12, FYP core until April 2027 and extended
+  modules from May to August 2027. Today's work covers the calibration part of M0.
