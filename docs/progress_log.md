@@ -20,7 +20,11 @@ and solution.
   simulated time without errors. Largest tracking error was 6.2 degrees (`elbow_flex`).
 - The real follower can travel further than the model on every joint (3 to 23 degrees on the four
   main arm joints), so the model's limits are the ones to use on the real arm.
-- Next: check joint directions and zero positions against the real arm, then build the cube task.
+- Built `robot/arm mirror`: the simulated arm copies the real follower, moved by hand with the
+  motors off. Tested with made-up joint data only (final pose matched exactly); the follower was
+  not plugged in.
+- Next: use it to check joint directions and zero positions on the real arm, then build the cube
+  task.
 
 | Problem | Cause | Solution |
 |---|---|---|

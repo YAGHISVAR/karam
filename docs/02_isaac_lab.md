@@ -65,7 +65,32 @@ Joint limits, in degrees. The USD and URDF limits are the same.
 | wrist_roll | -157.2 to 162.8 | 320 | full turn |
 | gripper | -10 to 100 | 110 | 131 |
 
-Still to check against the real arm: joint directions and zero positions.
+## Check the model against the real arm
+
+The simulated arm copies the real follower while you move it by hand. The program only reads
+positions; it never switches the motors on.
+
+1. Plug in the follower's 12 V supply and USB. Hold the arm: it is limp.
+2. Start it, and wait about 30 s for the window:
+
+   ```bash
+   robot/arm mirror
+   ```
+
+3. Move one joint at a time and compare with the window. Ctrl+C stops it.
+
+The terminal prints each joint's angle every second. `*` means the real joint is outside the
+model's limits, and the model stops at its limit. The gripper's angle is approximate: its 0 to
+100 % is spread over the model's range.
+
+| Joint | Same direction | Same zero position |
+|---|---|---|
+| shoulder_pan | not checked | not checked |
+| shoulder_lift | not checked | not checked |
+| elbow_flex | not checked | not checked |
+| wrist_flex | not checked | not checked |
+| wrist_roll | not checked | not checked |
+| gripper | not checked | not checked |
 
 ## Problems
 
