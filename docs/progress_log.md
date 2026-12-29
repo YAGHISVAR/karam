@@ -48,8 +48,8 @@ and solution.
   28 to 29 C. The run lasted under 2 minutes, so the 5-minute temperature test is still to do.
   The follower's wrist turned the same way as the leader's, but this did not show the fault below.
 - **Accident:** in the next full-speed `teleop` run the follower's `wrist_roll` twisted as soon as it
-  started and broke a 3D-printed wrist part. The run ended after 5 seconds when the follower's motors
-  stopped answering. No teleoperation until the part is replaced and the cause is dealt with.
+  started and broke a 3D-printed wrist part. It had turned more than 90 degrees when the power was
+  switched off by hand, which ended the run after 5 seconds. No teleoperation until the part is replaced and the cause is dealt with.
 - Next: repair the wrist. The cube test waits until then.
 
 | Problem | Cause | Solution |
@@ -62,7 +62,7 @@ and solution.
 | Personal email address was stored in every commit | Git was set up with it, and GitHub shows commit emails | Before the first push, rewrote all 19 commits with GitHub's private noreply address and set it for this repository |
 | First mirror check had no recorded movement for `wrist_roll` or the gripper | Not confirmed: they were not moved, or moved earlier than the 1,000 readings kept | Moved both again; the recorded angles then showed the movement and both matched |
 | Follower's `wrist_roll` twisted at the start of `teleop` and broke a printed part | Not confirmed. Suspected: the new zero is at raw encoder position 51, only 4.5 degrees from the 0/4095 jump, and the motor may turn the long way round when it has to cross it. Our mistakes: `zero-wrist` did not check for this, and the run was at full speed with no step limit | To do: replace the part and refit the wrist with the motor near raw 2048 when the hand is at zero; add a check to `zero-wrist`; first runs with limited speed and torque |
-| All 12 motors silent after the accident | Not confirmed; both USB links stayed connected, so the motors had probably lost power | To do: check with `robot/arm check` after inspecting the arm |
+| All 12 motors silent after the accident | The power had been switched off by hand to stop the wrist | None needed; check all motors again after inspecting the arm |
 | Renaming the folder would break both Python environments | They store the full folder path in their scripts and links | Replaced the old path in 119 files and 3 links, then tested both environments |
 
 ## 2026-12-28
