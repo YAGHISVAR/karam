@@ -43,7 +43,10 @@ and solution.
 - Ran `robot/arm mirror` on the real follower. All six joints of the simulated arm matched by eye in
   direction and zero position, so no sign or offset correction is needed in Isaac Lab. The real
   `shoulder_pan`, `shoulder_lift` and `elbow_flex` can go slightly past the model's limits.
-- Next: pick up the cube and place it in the box by teleoperation, and check motor temperatures.
+- Ran `teleop` at full speed with the new wrist zeros. Motor temperatures read after stopping:
+  follower 33 to 36 C (`wrist_roll` 35 C, against 46 C when it was stuck on 27 December), leader
+  28 to 29 C. The run lasted under 2 minutes, so the 5-minute temperature test is still to do.
+- Next: pick up the cube and place it in the box by teleoperation.
 
 | Problem | Cause | Solution |
 |---|---|---|
