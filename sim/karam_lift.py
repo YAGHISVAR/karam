@@ -5,6 +5,7 @@ The critic is only used in training, so it keeps it.
 """
 
 from isaaclab.utils import configclass, replace
+from isaaclab.visualizers.visualizer_cfg import VisualizerCfg
 from isaaclab_tasks_experimental.mdp2.lift.config.so101.agents.rsl_rl_ppo_cfg import SO101LiftPPORunnerCfg
 from isaaclab_tasks_experimental.mdp2.lift.config.so101.so101_env_cfg import TASK, SO101LiftEnvCfg
 
@@ -16,6 +17,11 @@ privileged = {"contact": proprio.pop("contact")}
 @configclass
 class KaramLiftEnvCfg(SO101LiftEnvCfg):
     task = replace(TASK, observations={**TASK.observations, "proprio": proprio, "privileged": privileged})
+
+    def __post_init__(self):
+        super().__post_init__()
+        # Look at the first arm from the front. It stands at (-0.16, 0.2) and faces -x, with the cube 27 cm ahead.
+        self.sim.visualizer_cfgs = VisualizerCfg(eye=(-1.05, 0.2, 0.6), lookat=(-0.3, 0.2, 0.32))
 
 
 @configclass

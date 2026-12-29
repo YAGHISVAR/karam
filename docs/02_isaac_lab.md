@@ -129,6 +129,12 @@ over 5 s, CPU 95 °C at any moment, or GPU 80 °C). It continues from the same s
 python3 sim/cool_run.py env -u PYTHONPATH venvs/isaaclab/bin/python sim/lab.py train --rl_library rsl_rl --task Karam-Lift-SO101 --num_envs 64 --max_iterations 300
 ```
 
+To watch a trained arm at full gravity, seen from the front (put in the folder and file of the policy):
+
+```bash
+python3 sim/cool_run.py env -u PYTHONPATH venvs/isaaclab/bin/python sim/lab.py play --rl_library rsl_rl --task Karam-Lift-SO101 --num_envs 1 --viz newton --real-time --checkpoint logs/rsl_rl/karam_lift/FOLDER/model_299.pt
+```
+
 ## Problems
 
 | Problem | Cause | Fix |
