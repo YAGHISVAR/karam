@@ -114,6 +114,19 @@ and solution.
   > (actor). We worked this out first, then read the size of each network's first layer from the saved
   > `model_0.pt`, and the two matched. Predict first, then run, then compare.
 
+- First training of `Karam-Lift-SO101`, 64 environments. The heat watch stopped it at round 212 of 300; the last
+  saved policy is `model_200.pt`. Compared with the original task (averages over 11 rounds):
+
+  | Round | Success with touch | Success without | Difficulty with touch | Difficulty without |
+  |---|---|---|---|---|
+  | 60 | 75% | 61% | 0.10 | 0.11 |
+  | 100 | 84% | 76% | 0.33 | 0.27 |
+  | 140 | 88% | 78% | 0.57 | 0.50 |
+  | 200 | 83% | 58% | 0.83 | 0.68 |
+
+  The actor learns without touch, but more slowly, and its success was falling at the end while the difficulty
+  was still rising. This is one run of each with few environments, so the size of the gap is not reliable yet.
+
 
 | Problem | Cause | Solution |
 |---|---|---|
@@ -131,6 +144,7 @@ and solution.
 | SO-101 lift task did not start: `No module named 'isaaclab_physx'` | Isaac Lab 3.1.0 renamed the module to `isaaclab_isaacsim`, but three experimental files still use the old name | `sim/lab.py` starts Isaac Lab with the old name pointing to the new module; the installed files are unchanged |
 | Laptop laggy; training with 64 environments did not finish loading in 100 s | The CPU is stuck at 400 MHz (it can reach 4800 MHz), even under load. It is not hot (53 °C), and the GPU was idle. What holds it there is not known yet; the battery was at 11% and charging | Back to 4785 MHz under load the same evening, without a restart. Exact cause not confirmed; the power supply is the main suspect. If it returns, replug the charger and check the speed before training. The first guess, too many environments (2048), was not the main cause |
 | CPU reached 96 °C during a 300-round training with 64 environments (GPU 72 °C) | One busy process pushes the CPU to its top speed, which makes a lot of heat | Stopped the run at round 211. Next: keep training on the slower, cooler CPU cores |
+| CPU reached 91 °C again on the slower cores 12-19, in balanced mode with the fans working (average 76 °C, GPU 69 °C) | The 30 s heat test loaded only one CPU core; real training heats the GPU as well, so the test was too easy | The heat watch stopped the run. Not solved: long trainings need a cooler setup or another computer |
 | The trained policy from that run was lost | The task saves only every 250 rounds and the run stopped at 211; I did not check this before starting | Next: save every 50 rounds |
 | No air felt at the laptop's vents, although the sensors report all three fans turning (2200 to 5600 RPM) | Not known yet | The usual fan sound was missing too, at similar sensor readings, so RPM alone does not prove air is moving. After a power-off the fans could be heard and air felt. Cause not confirmed. 30 s heat test with one busy job on CPU cores 12-19: average 61 °C, highest 68 °C. The GPU has not been tested since. Check for air by hand before long trainings |
 | Renaming the folder would break both Python environments | They store the full folder path in their scripts and links | Replaced the old path in 119 files and 3 links, then tested both environments |
