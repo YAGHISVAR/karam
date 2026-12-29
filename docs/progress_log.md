@@ -90,6 +90,9 @@ and solution.
 - First short training of the original task: 64 environments, 30 iterations, 61,440 steps, 49 s including
   loading. It used about one CPU core and at most 873 MB of GPU memory. Mean reward went from 0.12 to 3.83, but
   episodes also got longer (16 to 301 steps), so this does not yet show that the arm is learning.
+- Second training, 64 environments, stopped at round 211 of 300. Success rose from 0% to about 80% while the
+  difficulty (and gravity with it) rose from 0 to 0.86, so the arm is learning. Most tries still start with the
+  cube between the open jaws, so this mainly shows gripping and carrying, not reaching.
 
 | Problem | Cause | Solution |
 |---|---|---|
@@ -106,6 +109,8 @@ and solution.
 | All 12 motors silent after the accident | The power had been switched off by hand to stop the wrist | None needed; check all motors again after inspecting the arm |
 | SO-101 lift task did not start: `No module named 'isaaclab_physx'` | Isaac Lab 3.1.0 renamed the module to `isaaclab_isaacsim`, but three experimental files still use the old name | `sim/lab.py` starts Isaac Lab with the old name pointing to the new module; the installed files are unchanged |
 | Laptop laggy; training with 64 environments did not finish loading in 100 s | The CPU is stuck at 400 MHz (it can reach 4800 MHz), even under load. It is not hot (53 °C), and the GPU was idle. What holds it there is not known yet; the battery was at 11% and charging | Back to 4785 MHz under load the same evening, without a restart. Exact cause not confirmed; the power supply is the main suspect. If it returns, replug the charger and check the speed before training. The first guess, too many environments (2048), was not the main cause |
+| CPU reached 96 °C during a 300-round training with 64 environments (GPU 72 °C) | One busy process pushes the CPU to its top speed, which makes a lot of heat | Stopped the run at round 211. Next: keep training on the slower, cooler CPU cores |
+| The trained policy from that run was lost | The task saves only every 250 rounds and the run stopped at 211; I did not check this before starting | Next: save every 50 rounds |
 | Renaming the folder would break both Python environments | They store the full folder path in their scripts and links | Replaced the old path in 119 files and 3 links, then tested both environments |
 
 ## 2026-12-28
