@@ -11,6 +11,7 @@ Set up, in this order (<arm> is "leader" or "follower"):
   check <arm>       Check that all 6 motors answer. Moves nothing.
   ids <arm>         Give each motor its ID, one motor at a time. Needed once per arm.
   calibrate <arm>   Record the middle and range of every joint.
+  map-wrist <arm>   Find the end stops and zero of wrist_roll (ID 5), turned by hand. Only reads.
   zero-wrist <arm>  Set only the zero of wrist_roll (ID 5). Keeps the other joints.
 
 Run:
@@ -71,6 +72,8 @@ teleop() {
     for arm in leader follower; do
         [ -f "$here/calibration/$arm.json" ] || die "the $arm is not calibrated. Run: robot/arm calibrate $arm"
     done
+    # A bad wrist zero probably made the follower's wrist spin and break. See docs/progress_log.md, 29 December 2026.
+    "$bin/python" "$here/wrist.py" "$here/calibration/follower.json" || die "teleoperation is blocked until this is fixed"
     arm_args follower
     arm_args leader
     exec "$bin/lerobot-teleoperate" "${args[@]}" "$@"
@@ -92,7 +95,7 @@ args=()
 case "$command" in
     help|-h|--help) usage; exit ;;
     find) check_arm_name "${1:-}"; find_port "$1"; exit ;;
-    check|ids|calibrate|zero-wrist|teleop|teleop-slow|teleop-view|mirror) ;;
+    check|ids|calibrate|map-wrist|zero-wrist|teleop|teleop-slow|teleop-view|mirror) ;;
     *) usage >&2; die "unknown command: $command" ;;
 esac
 
@@ -105,12 +108,13 @@ if ! id -nG | grep -qw dialout && id -nG "$(id -un)" | grep -qw dialout; then
 fi
 
 case "$command" in
-    check|ids|calibrate|zero-wrist)
+    check|ids|calibrate|map-wrist|zero-wrist)
         check_arm_name "${1:-}"
         arm="$1"; shift
         arm_args "$arm"
         case "$command" in
             check)     exec "$bin/python" "$here/check_motors.py" "$(port_of "$arm")" ;;
+            map-wrist) exec "$bin/python" "$here/map_wrist.py" "$(port_of "$arm")" "$here/calibration/$arm.json" ;;
             zero-wrist) exec "$bin/python" "$here/zero_wrist.py" "$(port_of "$arm")" "$here/calibration/$arm.json" ;;
             ids)       exec "$bin/lerobot-setup-motors" "${args[@]}" "$@" ;;
             calibrate) exec "$bin/lerobot-calibrate" "${args[@]}" "$@" ;;

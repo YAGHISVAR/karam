@@ -127,8 +127,23 @@ the command again and type `c` when asked.
 
 ## Reset only the wrist_roll zero
 
-`wrist_roll` (ID 5) turns all the way round, so its zero has to be set by hand. This keeps the
-other five joints as they are. Do it on both arms, one after the other.
+LeRobot does not measure the end stops of `wrist_roll` (ID 5), so its zero has to be set by hand.
+This keeps the other five joints as they are. Do it on both arms, one after the other.
+
+**Encoder jump.** The motor's raw encoder jumps from 4095 to 0 once per turn, and the motor may turn
+the long way round to cross it. The wrist can reach 320 of 360 degrees, so the jump has to be in the
+40 degrees it cannot reach: the zero must be at raw 1811 to 2220. `zero-wrist` refuses any other zero
+on the follower, and teleoperation does not start with one.
+
+Map the wrist first. This only reads; you turn the wrist gently by hand to one end stop, then to the
+other. It finds the zero from the stops and says whether it is safe:
+
+```bash
+robot/arm map-wrist follower
+```
+
+If it is not safe, take the hand off the motor, turn the motor to raw 2015 (`map-wrist` shows the raw
+position live), and fit the hand at its zero. Then map again and set the zero:
 
 ![Correct wrist_roll zero for both arms](images/wrist_roll_zero.png)
 

@@ -50,7 +50,14 @@ and solution.
 - **Accident:** in the next full-speed `teleop` run the follower's `wrist_roll` twisted as soon as it
   started and broke a 3D-printed wrist part. It had turned more than 90 degrees when the power was
   switched off by hand, which ended the run after 5 seconds. No teleoperation until the part is replaced and the cause is dealt with.
-- Next: repair the wrist. The cube test waits until then.
+- Photos show the follower's wrist housing (`wrist_roll_pitch_so101_v2`) cracked on both sides of
+  its end-stop tab. So `wrist_roll` does have end stops, 320 degrees apart in the official model.
+- Added `robot/arm map-wrist`, which finds the end stops, the encoder's jump and the zero while the
+  wrist is turned by hand. This was suggested before the accident and wrongly turned down. `zero-wrist`
+  now refuses an unsafe zero on the follower, and all teleoperation commands stop if the saved zero is
+  unsafe, which it is now. Tested on a pretend motor only.
+- Next: print the housing, refit the wrist with the motor near raw 2015, map it, then test the wrist
+  alone with low force and speed. The cube test waits until then.
 
 | Problem | Cause | Solution |
 |---|---|---|
@@ -61,7 +68,7 @@ and solution.
 | NVIDIA's SO-101 files were saved in long, nested folders with extra cache files | Isaac Lab's download function stores files in its own cache layout | `sim/get_so101.py` now downloads to a temporary folder and copies only the model into `models/so101/usd/` |
 | Personal email address was stored in every commit | Git was set up with it, and GitHub shows commit emails | Before the first push, rewrote all 19 commits with GitHub's private noreply address and set it for this repository |
 | First mirror check had no recorded movement for `wrist_roll` or the gripper | Not confirmed: they were not moved, or moved earlier than the 1,000 readings kept | Moved both again; the recorded angles then showed the movement and both matched |
-| Follower's `wrist_roll` twisted at the start of `teleop` and broke a printed part | Not confirmed. Suspected: the new zero is at raw encoder position 51, only 4.5 degrees from the 0/4095 jump, and the motor may turn the long way round when it has to cross it. Our mistakes: `zero-wrist` did not check for this, and the run was at full speed with no step limit | To do: replace the part and refit the wrist with the motor near raw 2048 when the hand is at zero; add a check to `zero-wrist`; first runs with limited speed and torque |
+| Follower's `wrist_roll` twisted at the start of `teleop` and broke a printed part | Not confirmed. Suspected: the new zero is at raw encoder position 51, only 4.5 degrees from the 0/4095 jump, and the motor may turn the long way round when it has to cross it. Our mistakes: we assumed the joint had no end stops, `zero-wrist` did not check for the jump, and the run was at full speed with no step limit | Added `map-wrist` and the safety checks. To do: replace the housing, refit the motor near raw 2015, and test with limited speed and force |
 | All 12 motors silent after the accident | The power had been switched off by hand to stop the wrist | None needed; check all motors again after inspecting the arm |
 | Renaming the folder would break both Python environments | They store the full folder path in their scripts and links | Replaced the old path in 119 files and 3 links, then tested both environments |
 

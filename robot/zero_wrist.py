@@ -1,17 +1,16 @@
 """Set the zero of wrist_roll (motor ID 5) only. The other five joints are not touched.
 
-wrist_roll turns all the way round, so it has no end stops to measure: only its zero matters.
+Refuses a zero on the follower that would put the encoder's jump inside the wrist's range; see wrist.py.
 Usage: zero_wrist.py PORT CALIBRATION.json   (normally run through: robot/arm zero-wrist <arm>)
 """
 
 import json
 import sys
+from pathlib import Path
 
 from lerobot.motors import Motor, MotorCalibration, MotorNormMode, SerialMotorsBus
 
-JOINT = "wrist_roll"
-MIDDLE = 2047  # the reading that means 0 degrees
-DEGREES_PER_STEP = 360 / 4095
+from wrist import JOINT, MIDDLE, degrees, is_safe, raw, verdict
 
 
 def main() -> int:
@@ -32,6 +31,13 @@ def main() -> int:
         print("Turn the wrist to match docs/images/wrist_roll_zero.png.")
         input("Hold it still and press Enter to save, or Ctrl+C to cancel: ")
         before = read("Present_Position")
+        new_zero = raw(before, read("Homing_Offset"))
+        print(verdict(new_zero))
+        if not is_safe(new_zero):
+            if Path(calibration_file).stem == "follower":
+                print("Nothing was saved.", file=sys.stderr)
+                return 1
+            print("The leader's motor is never driven, so this is only a warning.")
         try:
             offset = int(bus.set_half_turn_homings(JOINT)[JOINT])
             after = read("Present_Position")
@@ -44,7 +50,7 @@ def main() -> int:
         saved[JOINT].update(homing_offset=offset, range_min=0, range_max=4095)
         with open(calibration_file, "w") as file:
             json.dump(saved, file, indent=4)
-        print(f"Saved. The zero moved by {(before - MIDDLE) * DEGREES_PER_STEP:+.1f} degrees "
+        print(f"Saved. The zero moved by {degrees(before - MIDDLE):+.1f} degrees "
               f"(offset {old.homing_offset} to {offset}).")
     except KeyboardInterrupt:
         print("\nCancelled.")

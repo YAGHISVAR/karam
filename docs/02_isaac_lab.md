@@ -62,7 +62,7 @@ Joint limits, in degrees. The USD and URDF limits are the same.
 | shoulder_lift | -100 to 100 | 200 | 213 |
 | elbow_flex | -96.8 to 96.8 | 194 | 197 |
 | wrist_flex | -95 to 95 | 190 | 211 |
-| wrist_roll | -157.2 to 162.8 | 320 | full turn |
+| wrist_roll | -157.2 to 162.8 | 320 | not measured (LeRobot assumes a full turn) |
 | gripper | -10 to 100 | 110 | 131 |
 
 ## Check the model against the real arm
