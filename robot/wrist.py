@@ -11,8 +11,8 @@ import sys
 JOINT = "wrist_roll"
 STEPS = 4096  # encoder steps per turn
 MIDDLE = 2047  # the reading that means 0 degrees, once the homing offset is applied
-LOW, HIGH = -157.2, 162.8  # end stops in degrees from zero, from the official SO-101 model
-PLAY = 8.0  # degrees a real arm turns past each of them: the leader's stops are 336 apart, not 320
+# End stops in degrees from zero, measured on the leader. The official model has -157.2 and 162.8.
+LOW, HIGH = -171.6, 164.7
 MARGIN = 2.0  # degrees to keep between an end stop and the jump
 
 
@@ -25,8 +25,8 @@ def degrees(steps_: float) -> float:
 
 
 # Raw positions the zero may have, and the best one to aim for when fitting the motor.
-SAFE_MIN = steps(MARGIN + PLAY - LOW)
-SAFE_MAX = STEPS - 1 - steps(HIGH + PLAY + MARGIN)
+SAFE_MIN = steps(MARGIN - LOW)
+SAFE_MAX = STEPS - 1 - steps(HIGH + MARGIN)
 TARGET = (SAFE_MIN + SAFE_MAX) // 2
 
 

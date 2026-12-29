@@ -132,7 +132,7 @@ This keeps the other five joints as they are. Do it on both arms, one after the 
 
 **Encoder jump.** The motor's raw encoder jumps from 4095 to 0 once per turn, and the motor may turn
 the long way round to cross it. The wrist can reach about 336 of 360 degrees, so the jump has to be in
-the 24 degrees it cannot reach: the zero must be at raw 1902 to 2129. `zero-wrist` refuses any other zero
+the 24 degrees it cannot reach: the zero must be at raw 1975 to 2198. `zero-wrist` refuses any other zero
 on the follower, and teleoperation does not start with one.
 
 Map the wrist first. This only reads; you turn the wrist gently by hand to one end stop, then to the
@@ -142,7 +142,7 @@ other. It finds the zero from the stops and says whether it is safe:
 robot/arm map-wrist follower
 ```
 
-If it is not safe, take the hand off the motor, turn the motor to raw 2015 (`map-wrist` shows the raw
+If it is not safe, take the hand off the motor, turn the motor to raw 2086 (`map-wrist` shows the raw
 position live), and fit the hand at its zero. Then map again and set the zero:
 
 ![Correct wrist_roll zero for both arms](images/wrist_roll_zero.png)
