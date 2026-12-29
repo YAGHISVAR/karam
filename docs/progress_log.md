@@ -2,6 +2,25 @@
 
 Newest entry first. Record what was done, what was measured, and what went wrong.
 
+## 2026-12-29
+
+- Installed Isaac Lab 3.1.0 (Newton physics, no Isaac Sim) in `venvs/isaaclab`: 147 packages,
+  3.35 GB download, 6.4 GB on disk. Guide: [02_isaac_lab.md](02_isaac_lab.md).
+- Chose Isaac Lab for M7 instead of starting on Isaac Gym as the proposal says, to avoid building
+  the SO-101 task twice. To confirm with the project guide.
+- **Cartpole test passed:** 100 iterations with 1024 environments took 42 s of training on the
+  RTX 4060. Mean reward rose from 0.10 to 4.93 and episode length from 9 to the full 300 steps.
+- Problem: the first install stopped at once because the `lock-version` line was missing from
+  `sim/pylock.toml`, deleted by mistake while editing its header. Restored it.
+- Problem: Ubuntu's automatic update installed NVIDIA driver 595.112 while 595.84 was loaded, so
+  `nvidia-smi` stopped working. CUDA still worked. A restart is needed.
+- ROS 2 Humble checked after the install: `rclpy` loads and 456 packages are listed.
+
+## 2026-12-28
+
+- Full-speed `teleop` ran for over 5 minutes at 60 Hz. The arms started within 1 degree of each
+  other on every joint. Motor temperatures after the run were not read, so that check is open.
+
 ## 2026-12-27
 
 - Created the project folder and the step 1 teleoperation guide and scripts.

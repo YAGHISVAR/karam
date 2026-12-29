@@ -5,3 +5,5 @@ __pycache__/
 data/
 outputs/
 runs/
+logs/
+imgui.ini
