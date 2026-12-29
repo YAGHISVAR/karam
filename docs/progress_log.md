@@ -56,6 +56,11 @@ and solution.
   wrist is turned by hand. This was suggested before the accident and wrongly turned down. `zero-wrist`
   now refuses an unsafe zero on the follower, and all teleoperation commands stop if the saved zero is
   unsafe, which it is now. Tested on a pretend motor only.
+- Leader: the wrist turned 435 and then 336 degrees by hand, more than the 320 its end stops should
+  allow, so they cannot give its zero. Set the zero from the picture again: it moved by only -1.2
+  degrees (offset -226 to -240), so the picture gives a repeatable zero.
+- To do before any teleoperation: stop the follower from following when the leader's wrist passes half
+  a turn and its reading flips from +180 to -180 degrees. This may also have caused the accident.
 - Next: print the housing, refit the wrist with the motor near raw 2015, map it, then test the wrist
   alone with low force and speed. The cube test waits until then.
 
@@ -69,6 +74,7 @@ and solution.
 | Personal email address was stored in every commit | Git was set up with it, and GitHub shows commit emails | Before the first push, rewrote all 19 commits with GitHub's private noreply address and set it for this repository |
 | First mirror check had no recorded movement for `wrist_roll` or the gripper | Not confirmed: they were not moved, or moved earlier than the 1,000 readings kept | Moved both again; the recorded angles then showed the movement and both matched |
 | Follower's `wrist_roll` twisted at the start of `teleop` and broke a printed part | Not confirmed. Suspected: the new zero is at raw encoder position 51, only 4.5 degrees from the 0/4095 jump, and the motor may turn the long way round when it has to cross it. Our mistakes: we assumed the joint had no end stops, `zero-wrist` did not check for the jump, and the run was at full speed with no step limit | Added `map-wrist` and the safety checks. To do: replace the housing, refit the motor near raw 2015, and test with limited speed and force |
+| Leader's wrist turned past its end stops | Not known; its end-stop tab has not been checked yet | Set the zero from the picture instead of the stops |
 | All 12 motors silent after the accident | The power had been switched off by hand to stop the wrist | None needed; check all motors again after inspecting the arm |
 | Renaming the folder would break both Python environments | They store the full folder path in their scripts and links | Replaced the old path in 119 files and 3 links, then tested both environments |
 

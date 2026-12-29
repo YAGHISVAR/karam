@@ -32,12 +32,11 @@ def main() -> int:
         input("Hold it still and press Enter to save, or Ctrl+C to cancel: ")
         before = read("Present_Position")
         new_zero = raw(before, read("Homing_Offset"))
-        print(verdict(new_zero))
-        if not is_safe(new_zero):
-            if Path(calibration_file).stem == "follower":
+        if Path(calibration_file).stem == "follower":  # The leader's motor is never driven, so any zero is fine.
+            print(verdict(new_zero))
+            if not is_safe(new_zero):
                 print("Nothing was saved.", file=sys.stderr)
                 return 1
-            print("The leader's motor is never driven, so this is only a warning.")
         try:
             offset = int(bus.set_half_turn_homings(JOINT)[JOINT])
             after = read("Present_Position")
