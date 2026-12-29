@@ -146,6 +146,8 @@ and solution.
   had the same settings, so the difference is chance. One run is not enough to compare two methods.
 - Watched `model_299.pt` at full gravity, one arm seen from the front: Yaghisvar saw it lift the cube in most tries.
   This was judged by eye, not counted, and starts with the cube on the table were not judged separately.
+- Lowered the fan script from 100% to 80% power (Yaghisvar's choice): 100% ran the middle fan at up to 9700 RPM,
+  which is loud and wears the fans faster over long trainings. The temperature at 80% has not been measured yet.
 
 
 | Problem | Cause | Solution |

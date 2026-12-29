@@ -115,7 +115,7 @@ env -u PYTHONPATH venvs/isaaclab/bin/python sim/lab.py random_agent --task Isaac
 Our version is `Karam-Lift-SO101`, in `sim/karam_lift.py`. The actor (used on the real arm) takes 230 inputs
 without touch force. The critic (used only in training) takes 260 with it.
 
-Training heats this laptop to 90 °C, so train like this. First set the fans to full speed, in a terminal of
+Training heats this laptop to 90 °C, so train like this. First set the fans to 80% power, in a terminal of
 their own. They go back to automatic when the training ends:
 
 ```bash
