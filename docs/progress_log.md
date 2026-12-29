@@ -52,6 +52,10 @@ and solution.
   switched off by hand, which ended the run after 5 seconds. No teleoperation until the part is replaced and the cause is dealt with.
 - Photos show the follower's wrist housing (`wrist_roll_pitch_so101_v2`) cracked on both sides of
   its end-stop tab. So `wrist_roll` does have end stops, 320 degrees apart in the official model.
+
+  ![Cracked wrist housing, seen from above](images/wrist_crack_top.jpg)
+  ![Cracked wrist housing, seen from the side](images/wrist_crack_side.jpg)
+
 - Added `robot/arm map-wrist`, which finds the end stops, the encoder's jump and the zero while the
   wrist is turned by hand. This was suggested before the accident and wrongly turned down. `zero-wrist`
   now refuses an unsafe zero on the follower, and all teleoperation commands stop if the saved zero is
