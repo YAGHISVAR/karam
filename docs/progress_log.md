@@ -74,7 +74,10 @@ and solution.
 - Added `robot/arm test-wrist follower`, which moves only the wrist, 10 degrees each way with low force,
   and switches it off on any error. Both were tested on a pretend motor only: blocked wrist, wrong
   direction, overheating, lost connection and Ctrl+C.
-- Next: print the housing, refit the wrist with the motor near raw 2086, map it, then test the wrist
+- Set the leader's zero once more from the picture: it moved by -4.7 degrees (offset -240 to -295). A
+  zero set by hand is therefore good to about 5 degrees. Widened the margins for this: the follower's
+  safe zero is raw 1975 to 2144, aiming for 2059.
+- Next: print the housing, refit the wrist with the motor near raw 2059, map it, then test the wrist
   alone with low force and speed. The cube test waits until then.
 
 | Problem | Cause | Solution |
@@ -86,7 +89,8 @@ and solution.
 | NVIDIA's SO-101 files were saved in long, nested folders with extra cache files | Isaac Lab's download function stores files in its own cache layout | `sim/get_so101.py` now downloads to a temporary folder and copies only the model into `models/so101/usd/` |
 | Personal email address was stored in every commit | Git was set up with it, and GitHub shows commit emails | Before the first push, rewrote all 19 commits with GitHub's private noreply address and set it for this repository |
 | First mirror check had no recorded movement for `wrist_roll` or the gripper | Not confirmed: they were not moved, or moved earlier than the 1,000 readings kept | Moved both again; the recorded angles then showed the movement and both matched |
-| Follower's `wrist_roll` twisted at the start of `teleop` and broke a printed part | Not confirmed. Suspected: the new zero is at raw encoder position 51, only 4.5 degrees from the 0/4095 jump, and the motor may turn the long way round when it has to cross it. Our mistakes: we assumed the joint had no end stops, `zero-wrist` did not check for the jump, and the run was at full speed with no step limit | Added `map-wrist` and the safety checks. To do: replace the housing, refit the motor near raw 2086, and test with limited speed and force |
+| Follower's `wrist_roll` twisted at the start of `teleop` and broke a printed part | Not confirmed. Suspected: the new zero is at raw encoder position 51, only 4.5 degrees from the 0/4095 jump, and the motor may turn the long way round when it has to cross it. Our mistakes: we assumed the joint had no end stops, `zero-wrist` did not check for the jump, and the run was at full speed with no step limit | Added `map-wrist` and the safety checks. To do: replace the housing, refit the motor near raw 2059, and test with limited speed and force |
+| The first version of the wrist guard was never used by teleoperation | LeRobot treats the SO-101 follower as an SO-100, so our class was put under the wrong name; it was also committed before the failed test was read | Teleoperation now creates our class directly and stops if it cannot; the whole command was tested with two pretend arms |
 | `map-wrist` rejected the leader's end stops | The real stops are 336 degrees apart, but the tool only accepted the official model's 320 | It now uses the stops measured on the leader, and the safe range for the zero allows for the extra travel |
 | All 12 motors silent after the accident | The power had been switched off by hand to stop the wrist | None needed; check all motors again after inspecting the arm |
 | Renaming the folder would break both Python environments | They store the full folder path in their scripts and links | Replaced the old path in 119 files and 3 links, then tested both environments |

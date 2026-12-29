@@ -11,9 +11,8 @@ from pathlib import Path
 
 from lerobot.motors import Motor, MotorNormMode, SerialMotorsBus
 
-from wrist import HIGH, JOINT, LOW, MIDDLE, STEPS, TARGET, degrees, raw, steps, verdict
+from wrist import HIGH, JOINT, LOW, MIDDLE, STEPS, TARGET, TURN, degrees, raw, steps, verdict
 
-SPAN = HIGH - LOW  # degrees between the end stops
 TOLERANCE = 6  # degrees
 
 
@@ -40,11 +39,11 @@ def report(first: int, low: int, high: int, saved_zero: int, driven: bool) -> No
     if driven:
         print(f"\nSaved zero. {verdict(saved_zero)}")
     print(f"\nTurned {span:.0f} degrees, from raw {(first + low) % STEPS} to {(first + high) % STEPS}.")
-    if span < SPAN - TOLERANCE:
-        print(f"The leader's end stops are {SPAN:.0f} degrees apart. "
+    if span < TURN - TOLERANCE:
+        print(f"The leader's end stops are {TURN} degrees apart. "
               "If you did not reach both stops, try again. If you did, this arm differs: set the zero from the picture.")
         return
-    if span > SPAN + TOLERANCE:
+    if span > TURN + TOLERANCE:
         print("That is further than the end stops should allow. "
               "They did not stop it, so they cannot give the zero. Set it from the picture instead.")
         if driven:

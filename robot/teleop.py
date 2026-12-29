@@ -5,12 +5,12 @@ follower would swing almost all the way round. The guard holds the follower's wr
 Takes the options of lerobot-teleoperate (normally run through: robot/arm teleop).
 """
 
-import lerobot.robots.so_follower as so_follower
+from lerobot.robots.so_follower import SO101Follower
 from lerobot.scripts import lerobot_teleoperate
 
 from wrist import HIGH, JOINT, LOW
 
-STOP_GAP = 5.0  # degrees to stay away from the end stops
+STOP_GAP = 10.0  # degrees to stay away from the end stops; a zero set by hand is good to about 5
 FLIP = 90.0  # degrees between leader and follower that count as a flip
 RESUME = 15.0  # degrees within which the follower starts to follow, at the start and after a flip
 MAX_STEP = 3.0  # degrees per command; 180 degrees a second at 60 Hz
@@ -39,7 +39,7 @@ class WristGuard:
         return self.sent
 
 
-class GuardedFollower(so_follower.SO101Follower):
+class GuardedFollower(SO101Follower):
     guard = None
 
     def configure(self) -> None:
@@ -61,6 +61,13 @@ class GuardedFollower(so_follower.SO101Follower):
         return super().send_action({**action, key: self.guard(action[key])})
 
 
-if __name__ == "__main__":
-    so_follower.SO101Follower = GuardedFollower  # the class LeRobot creates for so101_follower
+def main() -> None:
+    # Teleoperation creates the follower through this function. Stop if a LeRobot update renames it.
+    if not hasattr(lerobot_teleoperate, "make_robot_from_config"):
+        raise SystemExit("Error: the wrist guard no longer fits this LeRobot version. Teleoperation was not started.")
+    lerobot_teleoperate.make_robot_from_config = GuardedFollower
     lerobot_teleoperate.main()
+
+
+if __name__ == "__main__":
+    main()

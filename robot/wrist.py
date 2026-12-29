@@ -11,8 +11,9 @@ import sys
 JOINT = "wrist_roll"
 STEPS = 4096  # encoder steps per turn
 MIDDLE = 2047  # the reading that means 0 degrees, once the homing offset is applied
-# End stops in degrees from zero, measured on the leader. The official model has -157.2 and 162.8.
-LOW, HIGH = -171.6, 164.7
+# Measured on the leader. The official model has stops at -157.2 and 162.8 degrees, 320 apart.
+TURN = 336  # degrees between the end stops
+LOW, HIGH = -171.6, 169.5  # the furthest each stop was from zero, for zeros set twice from the picture
 MARGIN = 2.0  # degrees to keep between an end stop and the jump
 
 
