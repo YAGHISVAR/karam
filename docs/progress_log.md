@@ -158,6 +158,8 @@ and solution.
 
   So 80% is within what ASUS itself uses in performance mode, and the middle fan is meant to reach about 100%.
   We stay in balanced mode with the script at 80%: strong fans without the extra heat of performance mode.
+- New rule (Yaghisvar): every training runs with the temperature check and the fans on. `sim/cool_run.py` now
+  refuses to start a training if the fan script is not running.
 
 
 | Problem | Cause | Solution |

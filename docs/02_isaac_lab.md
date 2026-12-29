@@ -122,7 +122,7 @@ their own. They go back to automatic when the training ends:
 sudo sim/max_fans.sh
 ```
 
-Then train. `cool_run.py` uses the slower CPU cores and pauses the training when it gets hot (CPU average 85 °C
+Then train. `cool_run.py` refuses to start a training while the fans are not on. It uses the slower CPU cores and pauses the training when it gets hot (CPU average 85 °C
 over 5 s, CPU 95 °C at any moment, or GPU 80 °C). It continues from the same step at 65 °C (GPU 60 °C):
 
 ```bash

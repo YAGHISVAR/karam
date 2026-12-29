@@ -1,7 +1,7 @@
 """Run a training and pause it whenever the laptop gets too hot.
 
 Pausing freezes the training where it is. It continues from the same step once the laptop has cooled down.
-Put it in front of any command:
+A training only starts while sudo sim/max_fans.sh is running in another terminal. Put it in front of any command:
 python3 sim/cool_run.py env -u PYTHONPATH venvs/isaaclab/bin/python sim/lab.py train ...
 """
 
@@ -29,6 +29,14 @@ def temps():
     query = ["nvidia-smi", "--query-gpu=temperature.gpu", "--format=csv,noheader"]
     gpu = subprocess.run(query, capture_output=True, text=True, check=True, timeout=10).stdout
     return int((zone / "temp").read_text()) / 1000, int(gpu)
+
+
+def fans_are_on():
+    """Whether sim/max_fans.sh controls all the fans (1 means that our own fan curve is in use)."""
+    for name in Path("/sys/class/hwmon").glob("hwmon*/name"):
+        if name.read_text().strip() == "asus_custom_fan_curve":
+            return all((name.parent / f"pwm{fan}_enable").read_text().strip() == "1" for fan in (1, 2, 3))
+    return False
 
 
 def prepare_child():
@@ -104,4 +112,6 @@ def run(command):
 if __name__ == "__main__":
     if len(sys.argv) < 2:
         sys.exit(__doc__)
+    if "train" in sys.argv and not fans_are_on():
+        sys.exit("The fans are not on, so the training was not started. First run in another terminal: sudo sim/max_fans.sh")
     sys.exit(run(sys.argv[1:]))
