@@ -161,6 +161,23 @@ position live), and fit the hand at its zero. Then map again and set the zero:
    robot/arm zero-wrist leader
    ```
 
+### Test the follower's wrist before teleoperation
+
+Do this after any repair, first without the hand, then with it. Rest the arm on the table, keep the
+gripper cable clear, and keep one hand on the 12 V switch:
+
+```bash
+robot/arm test-wrist follower
+```
+
+Only `wrist_roll` moves: 10 degrees each way at 10 degrees per second with 20 % force. The motor
+switches off if the wrist is more than 6 degrees from where it should be.
+
+During teleoperation, a guard also protects the follower's wrist. It waits until the leader's wrist
+is within 15 degrees before following, stays 5 degrees away from the end stops, turns at most 180
+degrees per second at 50 % force, and holds still if the leader's reading flips from +180 to -180.
+`Wrist held` on the screen says where to turn the leader's wrist.
+
 The picture is drawn from the official models by `sim/draw_wrist_zero.py`, so the real arms and the
 simulated arm share the same zero.
 

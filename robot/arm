@@ -13,6 +13,7 @@ Set up, in this order (<arm> is "leader" or "follower"):
   calibrate <arm>   Record the middle and range of every joint.
   map-wrist <arm>   Find the end stops and zero of wrist_roll (ID 5), turned by hand. Only reads.
   zero-wrist <arm>  Set only the zero of wrist_roll (ID 5). Keeps the other joints.
+  test-wrist follower  Move only wrist_roll 10 degrees each way, slowly and with low force.
 
 Run:
   teleop-slow       Follower copies the leader, with limited steps. Use this first.
@@ -76,7 +77,7 @@ teleop() {
     "$bin/python" "$here/wrist.py" "$here/calibration/follower.json" || die "teleoperation is blocked until this is fixed"
     arm_args follower
     arm_args leader
-    exec "$bin/lerobot-teleoperate" "${args[@]}" "$@"
+    exec "$bin/python" "$here/teleop.py" "${args[@]}" "$@"
 }
 
 # Show the follower's pose in Isaac Lab. It only reads: move the arm by hand.
@@ -95,7 +96,7 @@ args=()
 case "$command" in
     help|-h|--help) usage; exit ;;
     find) check_arm_name "${1:-}"; find_port "$1"; exit ;;
-    check|ids|calibrate|map-wrist|zero-wrist|teleop|teleop-slow|teleop-view|mirror) ;;
+    check|ids|calibrate|map-wrist|zero-wrist|test-wrist|teleop|teleop-slow|teleop-view|mirror) ;;
     *) usage >&2; die "unknown command: $command" ;;
 esac
 
@@ -108,7 +109,7 @@ if ! id -nG | grep -qw dialout && id -nG "$(id -un)" | grep -qw dialout; then
 fi
 
 case "$command" in
-    check|ids|calibrate|map-wrist|zero-wrist)
+    check|ids|calibrate|map-wrist|zero-wrist|test-wrist)
         check_arm_name "${1:-}"
         arm="$1"; shift
         arm_args "$arm"
@@ -116,6 +117,9 @@ case "$command" in
             check)     exec "$bin/python" "$here/check_motors.py" "$(port_of "$arm")" ;;
             map-wrist) exec "$bin/python" "$here/map_wrist.py" "$(port_of "$arm")" "$here/calibration/$arm.json" ;;
             zero-wrist) exec "$bin/python" "$here/zero_wrist.py" "$(port_of "$arm")" "$here/calibration/$arm.json" ;;
+            test-wrist)
+                [ "$arm" = follower ] || die "only the follower's motors are driven"
+                exec "$bin/python" "$here/test_wrist.py" "$(port_of "$arm")" "$here/calibration/$arm.json" ;;
             ids)       exec "$bin/lerobot-setup-motors" "${args[@]}" "$@" ;;
             calibrate) exec "$bin/lerobot-calibrate" "${args[@]}" "$@" ;;
         esac ;;

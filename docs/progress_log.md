@@ -67,8 +67,13 @@ and solution.
   and +164.7 degrees; the official model has -157.2 and +162.8. One stop agrees within 2 degrees, so
   the zero is kept, and the extra travel is on the other side. The follower's safe zero is now raw
   1975 to 2198, aiming for 2086.
-- To do before any teleoperation: stop the follower from following when the leader's wrist passes half
-  a turn and its reading flips from +180 to -180 degrees. This may also have caused the accident.
+- Added a guard on the follower's wrist to all teleoperation commands (`robot/teleop.py`). It holds the
+  wrist still when the leader's reading flips from +180 to -180 degrees, which may also have caused the
+  accident, and limits the wrist's speed, force and range. Each motor now also starts by holding the
+  position it is in.
+- Added `robot/arm test-wrist follower`, which moves only the wrist, 10 degrees each way with low force,
+  and switches it off on any error. Both were tested on a pretend motor only: blocked wrist, wrong
+  direction, overheating, lost connection and Ctrl+C.
 - Next: print the housing, refit the wrist with the motor near raw 2086, map it, then test the wrist
   alone with low force and speed. The cube test waits until then.
 
