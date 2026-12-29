@@ -60,7 +60,8 @@ and solution.
   allow, so they cannot give its zero. Set the zero from the picture again: it moved by only -1.2
   degrees (offset -226 to -240), so the picture gives a repeatable zero.
 - Mapped the leader again: 335.9 degrees, the same as before (336.0). So its end stops work and are
-  336 degrees apart, 16 more than in the official model; the first 435 is unexplained. Narrowed the
+  336 degrees apart, 16 more than in the official model; in the first run (435) the
+  wrist was pushed past a stop by mistake. Narrowed the
   follower's safe zero to raw 1902 to 2129 to allow for this.
 - To do before any teleoperation: stop the follower from following when the leader's wrist passes half
   a turn and its reading flips from +180 to -180 degrees. This may also have caused the accident.
