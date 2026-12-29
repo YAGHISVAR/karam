@@ -148,6 +148,16 @@ and solution.
   This was judged by eye, not counted, and starts with the cube on the table were not judged separately.
 - Lowered the fan script from 100% to 80% power (Yaghisvar's choice): 100% ran the middle fan at up to 9700 RPM,
   which is loud and wears the fans faster over long trainings. The temperature at 80% has not been measured yet.
+- Read the laptop's own fan tables. Highest power each mode uses:
+
+  | Mode | CPU fan | GPU fan | Middle fan |
+  |---|---|---|---|
+  | Quiet | 32% | 32% | 56% |
+  | Balanced | 51% | 41% | 78% |
+  | Performance | 85% | 78% | 99% |
+
+  So 80% is within what ASUS itself uses in performance mode, and the middle fan is meant to reach about 100%.
+  We stay in balanced mode with the script at 80%: strong fans without the extra heat of performance mode.
 
 
 | Problem | Cause | Solution |
