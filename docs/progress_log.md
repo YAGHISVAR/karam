@@ -35,13 +35,18 @@ and solution.
 - Named the project **Karam** (Tamil for hand or arm). Renamed the GitHub repository to
   `YAGHISVAR/karam` and the local folder from `~/fyp_rl` to `~/karam`. LeRobot loads and a
   20-iteration Cartpole training ran without errors from the new folder.
+- The repository is now public, and the proposal PDF was removed from it.
+- Reset the `wrist_roll` zero on both real arms with `robot/arm zero-wrist`. The follower's zero
+  moved by -165.1 degrees (offset -118 to -1996) and the leader's by -162.1 (1617 to -226). Both
+  moved by almost the same amount, so the arms still agree with each other within about 3 degrees.
+  All 12 motors answer, at 27 to 34 C.
 
 | Problem | Cause | Solution |
 |---|---|---|
 | Isaac Lab install stopped at once: `missing field lock-version` | Our mistake: the line was deleted from `sim/pylock.toml` while editing its header | Restored `lock-version = "1.0"` and ran the install again |
 | First Cartpole test was cut off during startup | The desktop app running it was closed | Ran it again; it passed |
 | `nvidia-smi`: `Driver/library version mismatch` | Ubuntu's automatic update installed driver 595.112 while 595.84 was still loaded | Restarted the laptop |
-| `wrist_roll` zero not trusted on either arm | On 27 December it was lined up by eye between the two arms, not against a reference | To do: reset both with `robot/arm zero-wrist`, matching the picture |
+| `wrist_roll` zero not trusted on either arm | On 27 December it was lined up by eye between the two arms, not against a reference | Reset both with `robot/arm zero-wrist`, matching the picture. Both old zeros were about 165 degrees off it |
 | NVIDIA's SO-101 files were saved in long, nested folders with extra cache files | Isaac Lab's download function stores files in its own cache layout | `sim/get_so101.py` now downloads to a temporary folder and copies only the model into `models/so101/usd/` |
 | Personal email address was stored in every commit | Git was set up with it, and GitHub shows commit emails | Before the first push, rewrote all 19 commits with GitHub's private noreply address and set it for this repository |
 | Renaming the folder would break both Python environments | They store the full folder path in their scripts and links | Replaced the old path in 119 files and 3 links, then tested both environments |
