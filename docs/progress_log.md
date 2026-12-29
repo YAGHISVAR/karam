@@ -144,6 +144,8 @@ and solution.
 
   **Important:** run 2 did as well as the original with touch, although run 1 looked clearly worse. The two runs
   had the same settings, so the difference is chance. One run is not enough to compare two methods.
+- Watched `model_299.pt` at full gravity, one arm seen from the front: Yaghisvar saw it lift the cube in most tries.
+  This was judged by eye, not counted, and starts with the cube on the table were not judged separately.
 
 
 | Problem | Cause | Solution |
