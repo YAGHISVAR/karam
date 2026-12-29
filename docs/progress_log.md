@@ -40,6 +40,10 @@ and solution.
   moved by -165.1 degrees (offset -118 to -1996) and the leader's by -162.1 (1617 to -226). Both
   moved by almost the same amount, so the arms still agree with each other within about 3 degrees.
   All 12 motors answer, at 27 to 34 C.
+- Ran `robot/arm mirror` on the real follower. All six joints of the simulated arm matched by eye in
+  direction and zero position, so no sign or offset correction is needed in Isaac Lab. The real
+  `shoulder_pan`, `shoulder_lift` and `elbow_flex` can go slightly past the model's limits.
+- Next: pick up the cube and place it in the box by teleoperation, and check motor temperatures.
 
 | Problem | Cause | Solution |
 |---|---|---|
@@ -49,6 +53,7 @@ and solution.
 | `wrist_roll` zero not trusted on either arm | On 27 December it was lined up by eye between the two arms, not against a reference | Reset both with `robot/arm zero-wrist`, matching the picture. Both old zeros were about 165 degrees off it |
 | NVIDIA's SO-101 files were saved in long, nested folders with extra cache files | Isaac Lab's download function stores files in its own cache layout | `sim/get_so101.py` now downloads to a temporary folder and copies only the model into `models/so101/usd/` |
 | Personal email address was stored in every commit | Git was set up with it, and GitHub shows commit emails | Before the first push, rewrote all 19 commits with GitHub's private noreply address and set it for this repository |
+| First mirror check had no recorded movement for `wrist_roll` or the gripper | Not confirmed: they were not moved, or moved earlier than the 1,000 readings kept | Moved both again; the recorded angles then showed the movement and both matched |
 | Renaming the folder would break both Python environments | They store the full folder path in their scripts and links | Replaced the old path in 119 files and 3 links, then tested both environments |
 
 ## 2026-12-28

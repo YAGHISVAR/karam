@@ -83,14 +83,16 @@ The terminal prints each joint's angle every second. `*` means the real joint is
 model's limits, and the model stops at its limit. The gripper's angle is approximate: its 0 to
 100 % is spread over the model's range.
 
-| Joint | Same direction | Same zero position |
-|---|---|---|
-| shoulder_pan | not checked | not checked |
-| shoulder_lift | not checked | not checked |
-| elbow_flex | not checked | not checked |
-| wrist_flex | not checked | not checked |
-| wrist_roll | not checked | not checked |
-| gripper | not checked | not checked |
+Result on 29 December 2026, compared by eye while moving the follower by hand:
+
+| Joint | Moved through (degrees) | Same direction | Same zero position |
+|---|---|---|---|
+| shoulder_pan | -119 to 118 | yes | yes |
+| shoulder_lift | -106 to 3 | yes | yes |
+| elbow_flex | -98 to 98 | yes | yes |
+| wrist_flex | -47 to 74 | yes | yes |
+| wrist_roll | -97 to 70 | yes | yes |
+| gripper | closed to open | yes | yes |
 
 ## Problems
 
