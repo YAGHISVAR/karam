@@ -1,6 +1,7 @@
 # Progress log
 
-Newest entry first. Record what was done, what was measured, and what went wrong.
+Newest entry first. Each day records what was done and measured, then every problem with its cause
+and solution.
 
 ## 2026-12-29
 
@@ -10,16 +11,27 @@ Newest entry first. Record what was done, what was measured, and what went wrong
   the SO-101 task twice. To confirm with the project guide.
 - **Cartpole test passed:** 100 iterations with 1024 environments took 42 s of training on the
   RTX 4060. Mean reward rose from 0.10 to 4.93 and episode length from 9 to the full 300 steps.
-- Problem: the first install stopped at once because the `lock-version` line was missing from
-  `sim/pylock.toml`, deleted by mistake while editing its header. Restored it.
-- Problem: Ubuntu's automatic update installed NVIDIA driver 595.112 while 595.84 was loaded, so
-  `nvidia-smi` stopped working. CUDA still worked. A restart is needed.
 - ROS 2 Humble checked after the install: `rclpy` loads and 456 packages are listed.
+- Restarted into NVIDIA driver 595.112. A 50-iteration Cartpole run then passed (reward 0.10 to
+  4.87, 32 s), so Isaac Lab works with the new driver.
+- Next: load the SO-101 into Isaac Lab and compare its joints and limits with the real arm.
+
+| Problem | Cause | Solution |
+|---|---|---|
+| Isaac Lab install stopped at once: `missing field lock-version` | Our mistake: the line was deleted from `sim/pylock.toml` while editing its header | Restored `lock-version = "1.0"` and ran the install again |
+| First Cartpole test was cut off during startup | The desktop app running it was closed | Ran it again; it passed |
+| `nvidia-smi`: `Driver/library version mismatch` | Ubuntu's automatic update installed driver 595.112 while 595.84 was still loaded | Restarted the laptop |
 
 ## 2026-12-28
 
 - Full-speed `teleop` ran for over 5 minutes at 60 Hz. The arms started within 1 degree of each
   other on every joint. Motor temperatures after the run were not read, so that check is open.
+- At rest, both wrist joints matched the leader within 0.2 degrees, so the calibration was left as
+  it is. Still to check: whether the tilt seen on 27 December shows up while moving.
+
+| Problem | Cause | Solution |
+|---|---|---|
+| Motor temperatures could not be read: `Device or resource busy` | Teleoperation was still running and holding both USB ports | Not solved that day: the arms were unplugged before a reading. Next time, press Ctrl+C, wait for the prompt, then run `robot/arm check follower` with the power still on |
 
 ## 2026-12-27
 
@@ -59,3 +71,15 @@ Newest entry first. Record what was done, what was measured, and what went wrong
   and place it in the box by teleoperation.
 - Adopted the revised proposal: modules M0 to M12, FYP core until April 2027 and extended
   modules from May to August 2027. Today's work covers the calibration part of M0.
+
+| Problem | Cause | Solution |
+|---|---|---|
+| Python packages downloaded at only 10 to 40 KB/s | Slow connection to PyPI that day | Downloaded in parallel parts with checksum checks, and used CPU PyTorch to avoid about 2.2 GB |
+| Laptop reported USB `error -71` | Faulty USB cable | Replaced the cable |
+| Permission error on the USB port | The user account was not in the `dialout` group | Added it with `usermod`; `robot/arm` also picks up the group by itself |
+| No motor answered on board `5C93150371` | Not confirmed (jumpers or motor power) | Used board `5C93148422` for the follower; the first board later worked on the leader |
+| `shoulder_lift` did not answer in the chain | Loose 3-pin plug | Reseated the plug |
+| Leader ID setup could not be restarted | Ctrl+Z had paused the first run, which kept holding the port | Stopped the paused run and started again. Use Ctrl+C to stop, not Ctrl+Z |
+| Follower `wrist_roll` zero was half a turn off | The wrists were turned differently during calibration | Reset that joint's offset (-2032 to -118) |
+| `teleop-slow` failed twice: gripper motor stopped answering | Bad `wrist_roll` to `gripper` cable | Replaced the cable |
+| `wrist_roll` stuck 17 degrees short and reached 46 C | Wrist was not turning freely | Freed it by hand; it tracked well in the next run |
