@@ -2,7 +2,7 @@
 
 **Goal:** move the leader arm by hand and have the follower copy it smoothly.
 
-Run every command from the project folder (`cd ~/fyp_rl`). `robot/arm` with no
+Run every command from the project folder (`cd ~/karam`). `robot/arm` with no
 arguments lists all commands.
 
 ## Safety

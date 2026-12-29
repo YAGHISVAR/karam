@@ -1,4 +1,4 @@
-# Sim-to-Real RL Pick-and-Place on the SO-101
+# Karam: Sim-to-Real RL Pick-and-Place on the SO-101
 
 Train a policy entirely in simulation to pick up a yellow cube and place it in a red box,
 run it on a real SO-101 arm, and measure what closes the sim-to-real gap. A classical control

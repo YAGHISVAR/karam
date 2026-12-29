@@ -32,6 +32,9 @@ and solution.
   Files, dates and messages are unchanged; only the commit IDs are new.
 - Created a private GitHub repository, `YAGHISVAR/fyp_rl`, and pushed `main` to it. Checked first
   for secrets, personal email addresses and large files; none were found.
+- Named the project **Karam** (Tamil for hand or arm). Renamed the GitHub repository to
+  `YAGHISVAR/karam` and the local folder from `~/fyp_rl` to `~/karam`. LeRobot loads and a
+  20-iteration Cartpole training ran without errors from the new folder.
 
 | Problem | Cause | Solution |
 |---|---|---|
@@ -41,6 +44,7 @@ and solution.
 | `wrist_roll` zero not trusted on either arm | On 27 December it was lined up by eye between the two arms, not against a reference | To do: reset both with `robot/arm zero-wrist`, matching the picture |
 | NVIDIA's SO-101 files were saved in long, nested folders with extra cache files | Isaac Lab's download function stores files in its own cache layout | `sim/get_so101.py` now downloads to a temporary folder and copies only the model into `models/so101/usd/` |
 | Personal email address was stored in every commit | Git was set up with it, and GitHub shows commit emails | Before the first push, rewrote all 19 commits with GitHub's private noreply address and set it for this repository |
+| Renaming the folder would break both Python environments | They store the full folder path in their scripts and links | Replaced the old path in 119 files and 3 links, then tested both environments |
 
 ## 2026-12-28
 
