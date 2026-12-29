@@ -87,6 +87,9 @@ and solution.
   lifts a 3 cm cube to a target point. It ran with 4 untrained arms and random actions, without errors.
 - Decided to use an asymmetric actor-critic: the simulated task gives the policy the jaws' touch force,
   which the real arm cannot measure. The critic keeps it for training; the actor will not get it.
+- First short training of the original task: 64 environments, 30 iterations, 61,440 steps, 49 s including
+  loading. It used about one CPU core and at most 873 MB of GPU memory. Mean reward went from 0.12 to 3.83, but
+  episodes also got longer (16 to 301 steps), so this does not yet show that the arm is learning.
 
 | Problem | Cause | Solution |
 |---|---|---|
@@ -102,7 +105,7 @@ and solution.
 | `map-wrist` rejected the leader's end stops | The real stops are 336 degrees apart, but the tool only accepted the official model's 320 | It now uses the stops measured on the leader, and the safe range for the zero allows for the extra travel |
 | All 12 motors silent after the accident | The power had been switched off by hand to stop the wrist | None needed; check all motors again after inspecting the arm |
 | SO-101 lift task did not start: `No module named 'isaaclab_physx'` | Isaac Lab 3.1.0 renamed the module to `isaaclab_isaacsim`, but three experimental files still use the old name | `sim/lab.py` starts Isaac Lab with the old name pointing to the new module; the installed files are unchanged |
-| Laptop laggy; training with 64 environments did not finish loading in 100 s | The CPU is stuck at 400 MHz (it can reach 4800 MHz), even under load. It is not hot (53 °C), and the GPU was idle. What holds it there is not known yet; the battery was at 11% and charging | Open. First try: replug the original charger, then a full shutdown. The first guess, too many environments (2048), was not the main cause |
+| Laptop laggy; training with 64 environments did not finish loading in 100 s | The CPU is stuck at 400 MHz (it can reach 4800 MHz), even under load. It is not hot (53 °C), and the GPU was idle. What holds it there is not known yet; the battery was at 11% and charging | Back to 4785 MHz under load the same evening, without a restart. Exact cause not confirmed; the power supply is the main suspect. If it returns, replug the charger and check the speed before training. The first guess, too many environments (2048), was not the main cause |
 | Renaming the folder would break both Python environments | They store the full folder path in their scripts and links | Replaced the old path in 119 files and 3 links, then tested both environments |
 
 ## 2026-12-28
