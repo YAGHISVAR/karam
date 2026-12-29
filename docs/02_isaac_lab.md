@@ -94,6 +94,24 @@ Result on 29 December 2026, compared by eye while moving the follower by hand:
 | wrist_roll | -97 to 70 | yes | yes |
 | gripper | closed to open | yes | yes |
 
+## Cube lifting task
+
+Isaac Lab has a task for this arm, `Isaac-Lift-SO101-MDP2`: pick up a 3 cm cube and carry it to a target
+point. Start it through `sim/lab.py`, which fixes a renamed module. This shows four untrained arms making
+random moves:
+
+```bash
+env -u PYTHONPATH venvs/isaaclab/bin/python sim/lab.py random_agent --task Isaac-Lift-SO101-MDP2 --num_envs 4 --viz newton
+```
+
+| The policy sees | Real arm |
+|---|---|
+| Joint angles and speeds | Yes, from the motor encoders |
+| Cube position | Needs the overhead camera |
+| Target position | Yes, we choose it |
+| Jaw positions | Yes, calculated from the joint angles |
+| Jaw touch force | No, so only the critic will get it |
+
 ## Problems
 
 | Problem | Cause | Fix |

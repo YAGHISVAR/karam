@@ -83,6 +83,10 @@ and solution.
   safe zero is raw 1975 to 2144, aiming for 2059.
 - Next: print the housing, refit the wrist with the motor near raw 2059, map it, then test the wrist
   alone with low force and speed. The cube test waits until then.
+- While the part prints: started the cube task (M7) from Isaac Lab's own `Isaac-Lift-SO101-MDP2`, which
+  lifts a 3 cm cube to a target point. It ran with 4 untrained arms and random actions, without errors.
+- Decided to use an asymmetric actor-critic: the simulated task gives the policy the jaws' touch force,
+  which the real arm cannot measure. The critic keeps it for training; the actor will not get it.
 
 | Problem | Cause | Solution |
 |---|---|---|
@@ -97,6 +101,7 @@ and solution.
 | The first version of the wrist guard was never used by teleoperation | LeRobot treats the SO-101 follower as an SO-100, so our class was put under the wrong name; it was also committed before the failed test was read | Teleoperation now creates our class directly and stops if it cannot; the whole command was tested with two pretend arms |
 | `map-wrist` rejected the leader's end stops | The real stops are 336 degrees apart, but the tool only accepted the official model's 320 | It now uses the stops measured on the leader, and the safe range for the zero allows for the extra travel |
 | All 12 motors silent after the accident | The power had been switched off by hand to stop the wrist | None needed; check all motors again after inspecting the arm |
+| SO-101 lift task did not start: `No module named 'isaaclab_physx'` | Isaac Lab 3.1.0 renamed the module to `isaaclab_isaacsim`, but three experimental files still use the old name | `sim/lab.py` starts Isaac Lab with the old name pointing to the new module; the installed files are unchanged |
 | Renaming the folder would break both Python environments | They store the full folder path in their scripts and links | Replaced the old path in 119 files and 3 links, then tested both environments |
 
 ## 2026-12-28
