@@ -160,6 +160,11 @@ and solution.
   We stay in balanced mode with the script at 80%: strong fans without the extra heat of performance mode.
 - New rule (Yaghisvar): every training runs with the temperature check and the fans on. `sim/cool_run.py` now
   refuses to start a training if the fan script is not running.
+- Plan for later (Yaghisvar): colour sorting, with two cubes and two boxes, each cube into its matching box. It
+  comes after the proposal's core target of one yellow cube into one red box. The camera and simple rules would
+  choose the cube and box, and the same pick-and-place policy would run twice. Colour pairs still to be decided.
+- Cameras, checked against the proposal: the fixed overhead camera gives the cube and box positions (M3, core);
+  the wrist camera gives the close view for grasping and is mainly for the extended part (M8).
 
 
 | Problem | Cause | Solution |
