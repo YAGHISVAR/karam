@@ -15,7 +15,7 @@ RL and sim-to-real (M7, M9) come first if time is short.
 | M0 | Setup and bring-up ([teleoperation guide](docs/01_teleoperation.md)) | Late Dec 2026 | In progress: calibration and teleoperation work; ROS 2 driver, URDF and safety layer to do |
 | M1 | Kinematics: FK, IK, Jacobian | Late Dec 2026 | Not started |
 | M2 | System identification and actuator model | Jan 2027 | Not started |
-| **M7** | **State-based RL in simulation** ([Isaac Lab setup](docs/02_isaac_lab.md)) | Jan to Feb 2027 | Isaac Lab installed and tested; SO-101 task to do |
+| **M7** | **State-based RL in simulation** ([Isaac Lab setup](docs/02_isaac_lab.md)) | Jan to Feb 2027 | Isaac Lab works and the SO-101 model runs in it; cube task to do |
 | M3 | Camera calibration and perception | Feb 2027 | Waiting for the overhead camera |
 | M4 | Kalman filters | Feb 2027 | Not started |
 | M5 | PID, LQR and MPC | Feb 2027 | Not started |
@@ -35,7 +35,8 @@ RL and sim-to-real (M7, M9) come first if time is short.
 | `robot/arm` | One command for all arm tasks; run it with no arguments for help |
 | `robot/calibration/` | Calibration of both arms, kept in git |
 | `venvs/so101/` | Python 3.12 environment for the arms, made by `robot/install.sh`; not in git |
-| `sim/` | Isaac Lab install script and pinned packages |
+| `sim/` | Isaac Lab install, SO-101 model download and viewer |
+| `models/` | Downloaded SO-101 models; not in git |
 | `venvs/isaaclab/` | Python 3.12 environment for simulation, made by `sim/install.sh`; not in git |
 | `logs/` | Training runs; not in git |
 

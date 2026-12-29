@@ -6,4 +6,5 @@ data/
 outputs/
 runs/
 logs/
+models/
 imgui.ini

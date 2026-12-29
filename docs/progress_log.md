@@ -14,13 +14,20 @@ and solution.
 - ROS 2 Humble checked after the install: `rclpy` loads and 456 packages are listed.
 - Restarted into NVIDIA driver 595.112. A 50-iteration Cartpole run then passed (reward 0.10 to
   4.87, 32 s), so Isaac Lab works with the new driver.
-- Next: load the SO-101 into Isaac Lab and compare its joints and limits with the real arm.
+- Downloaded two official SO-101 models with `sim/get_so101.py`: NVIDIA's USD for Isaac Lab and
+  the makers' URDF for ROS 2. No URDF conversion is needed. Both have the same joint limits.
+- **SO-101 runs in Isaac Lab:** `sim/view_so101.py` swept all six joints by 0.5 rad for 24 s of
+  simulated time without errors. Largest tracking error was 6.2 degrees (`elbow_flex`).
+- The real follower can travel further than the model on every joint (3 to 23 degrees on the four
+  main arm joints), so the model's limits are the ones to use on the real arm.
+- Next: check joint directions and zero positions against the real arm, then build the cube task.
 
 | Problem | Cause | Solution |
 |---|---|---|
 | Isaac Lab install stopped at once: `missing field lock-version` | Our mistake: the line was deleted from `sim/pylock.toml` while editing its header | Restored `lock-version = "1.0"` and ran the install again |
 | First Cartpole test was cut off during startup | The desktop app running it was closed | Ran it again; it passed |
 | `nvidia-smi`: `Driver/library version mismatch` | Ubuntu's automatic update installed driver 595.112 while 595.84 was still loaded | Restarted the laptop |
+| NVIDIA's SO-101 files were saved in long, nested folders with extra cache files | Isaac Lab's download function stores files in its own cache layout | `sim/get_so101.py` now downloads to a temporary folder and copies only the model into `models/so101/usd/` |
 
 ## 2026-12-28
 

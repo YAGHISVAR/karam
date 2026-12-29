@@ -37,6 +37,36 @@ Replace `<run>` with the folder name of the training run.
 env -u PYTHONPATH venvs/isaaclab/bin/isaaclab play --rl_library rsl_rl --task Isaac-Cartpole-Direct --num_envs 16 --checkpoint logs/rsl_rl/cartpole_direct/<run>/model_99.pt --real-time --viz newton physics=newton_mjwarp
 ```
 
+## SO-101 model
+
+Download both official models into `models/so101/` (47 MB, not in git):
+
+```bash
+env -u PYTHONPATH venvs/isaaclab/bin/python sim/get_so101.py
+```
+
+- `usd/so101_new_calib.usda`: NVIDIA's model with system-identified motor settings, for Isaac Lab.
+- `urdf/so101_new_calib.urdf`: from `TheRobotStudio/SO-ARM100`, for ROS 2.
+
+Watch the arm sweep one joint at a time (simulation only, the real arm does not move):
+
+```bash
+env -u PYTHONPATH venvs/isaaclab/bin/python sim/view_so101.py
+```
+
+Joint limits, in degrees. The USD and URDF limits are the same.
+
+| Joint | Model limits | Model travel | Real follower travel |
+|---|---|---|---|
+| shoulder_pan | -110 to 110 | 220 | 243 |
+| shoulder_lift | -100 to 100 | 200 | 213 |
+| elbow_flex | -96.8 to 96.8 | 194 | 197 |
+| wrist_flex | -95 to 95 | 190 | 211 |
+| wrist_roll | -157.2 to 162.8 | 320 | full turn |
+| gripper | -10 to 100 | 110 | 131 |
+
+Still to check against the real arm: joint directions and zero positions.
+
 ## Problems
 
 | Problem | Cause | Fix |
