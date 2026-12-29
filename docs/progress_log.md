@@ -131,6 +131,19 @@ and solution.
 - Changed direction on heat: instead of stopping a hot training, pause it and continue once it is cool (Yaghisvar's
   idea). `sim/cool_run.py` does this and `sim/max_fans.sh` keeps the fans at full speed. A 60-round training was
   paused at round 19 for 11 s by a pretend hot reading and then finished normally.
+- Fans at full speed: the first method (`pwm_enable = 0`) was accepted but did not change the speed. Setting the
+  laptop's fan curves to full speed worked: from about 2100, 2000 and 4200 RPM to about 6100, 5900 and 9700 RPM.
+- Second training of `Karam-Lift-SO101` (around midnight): all 300 rounds in 109 s, no pauses, highest CPU 81 °C.
+  The same training had reached 91 °C with automatic fans. Last policy: `2026-12-29_23-59-34/model_299.pt`.
+
+  | Round | With touch: success, difficulty | Without, run 1 | Without, run 2 |
+  |---|---|---|---|
+  | 100 | 84%, 0.33 | 76%, 0.26 | 82%, 0.42 |
+  | 200 | 82%, 0.83 | 58%, 0.68 | 83%, 0.83 |
+  | 294 | stopped at 211 | stopped at 212 | 73%, 0.92 |
+
+  **Important:** run 2 did as well as the original with touch, although run 1 looked clearly worse. The two runs
+  had the same settings, so the difference is chance. One run is not enough to compare two methods.
 
 
 | Problem | Cause | Solution |
@@ -149,7 +162,7 @@ and solution.
 | SO-101 lift task did not start: `No module named 'isaaclab_physx'` | Isaac Lab 3.1.0 renamed the module to `isaaclab_isaacsim`, but three experimental files still use the old name | `sim/lab.py` starts Isaac Lab with the old name pointing to the new module; the installed files are unchanged |
 | Laptop laggy; training with 64 environments did not finish loading in 100 s | The CPU is stuck at 400 MHz (it can reach 4800 MHz), even under load. It is not hot (53 °C), and the GPU was idle. What holds it there is not known yet; the battery was at 11% and charging | Back to 4785 MHz under load the same evening, without a restart. Exact cause not confirmed; the power supply is the main suspect. If it returns, replug the charger and check the speed before training. The first guess, too many environments (2048), was not the main cause |
 | CPU reached 96 °C during a 300-round training with 64 environments (GPU 72 °C) | One busy process pushes the CPU to its top speed, which makes a lot of heat | Stopped the run at round 211. Next: keep training on the slower, cooler CPU cores |
-| CPU reached 91 °C again on the slower cores 12-19, in balanced mode with the fans working (average 76 °C, GPU 69 °C) | The 30 s heat test loaded only one CPU core; real training heats the GPU as well, so the test was too easy | The heat watch stopped the run. Next: `sim/cool_run.py` pauses until it is cool, with the fans at full speed. Not yet tried on a long training |
+| CPU reached 91 °C again on the slower cores 12-19, in balanced mode with the fans working (average 76 °C, GPU 69 °C) | The 30 s heat test loaded only one CPU core; real training heats the GPU as well, so the test was too easy | The heat watch stopped the run. Next: `sim/cool_run.py` pauses until it is cool, with the fans at full speed (`sim/max_fans.sh`). Solved for 300 rounds: highest 81 °C, no pauses |
 | Heat watch closed the viewer at 94 °C although the CPU averaged 66 °C | It reacted to a single reading, and the CPU can jump for a second when any program starts | `sim/cool_run.py` uses the average of 5 readings, and a single reading only from 95 °C |
 | The trained policy from that run was lost | The task saves only every 250 rounds and the run stopped at 211; I did not check this before starting | Next: save every 50 rounds |
 | No air felt at the laptop's vents, although the sensors report all three fans turning (2200 to 5600 RPM) | Not known yet | The usual fan sound was missing too, at similar sensor readings, so RPM alone does not prove air is moving. After a power-off the fans could be heard and air felt. Cause not confirmed. 30 s heat test with one busy job on CPU cores 12-19: average 61 °C, highest 68 °C. The GPU has not been tested since. Check for air by hand before long trainings |
