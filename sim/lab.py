@@ -1,4 +1,4 @@
-"""Isaac Lab's own command line, with a fix for its experimental SO-101 tasks.
+"""Isaac Lab's own command line, plus our task Karam-Lift-SO101 and a fix for the experimental SO-101 tasks.
 
 Isaac Lab 3.1.0 renamed isaaclab_physx to isaaclab_isaacsim, but those tasks still import the old name.
 Use it like the isaaclab command:
@@ -32,6 +32,18 @@ class RenamedModule:
 if __name__ == "__main__":
     if importlib.util.find_spec(OLD) is None:  # not needed once Isaac Lab fixes the name
         sys.meta_path.append(RenamedModule())
+    import gymnasium as gym
     from isaaclab.cli import cli
+
+    gym.register(
+        id="Karam-Lift-SO101",
+        entry_point="isaaclab_experimental.envs:MDP2RLEnv",
+        disable_env_checker=True,
+        kwargs={
+            "env_cfg_entry_point": "karam_lift:KaramLiftEnvCfg",
+            "rsl_rl_cfg_entry_point": "karam_lift:KaramLiftPPOCfg",
+            "default_agent": "rsl_rl",
+        },
+    )
 
     cli()

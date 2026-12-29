@@ -93,6 +93,27 @@ and solution.
 - Second training, 64 environments, stopped at round 211 of 300. Success rose from 0% to about 80% while the
   difficulty (and gravity with it) rose from 0 to 0.86, so the arm is learning. Most tries still start with the
   cube between the open jaws, so this mainly shows gripping and carrying, not reaching.
+- Made our own version of the task, `Karam-Lift-SO101` (`sim/karam_lift.py`): the actor no longer gets touch
+  force, the critic still does. Checked on the saved networks: the actor takes 230 inputs and the critic 260
+  (both took 260 before). It also saves every 50 rounds. Only one test round was run, so it is not trained yet.
+
+  > **Important: where 230 and 260 come from**
+  >
+  > | Input, at each moment | Numbers |
+  > |---|---|
+  > | Cube position (3) and rotation (4) | 7 |
+  > | Target position (3) and rotation (4) | 7 |
+  > | Last action, one per joint | 6 |
+  > | Joint angles | 6 |
+  > | Joint speeds | 6 |
+  > | Position and rotation of the two jaws (2 × 7) | 14 |
+  > | Touch force on the two jaws (2 × 3) | 6 |
+  > | **Total** | **52** |
+  >
+  > The networks get the last 5 moments. With touch: 52 × 5 = **260** (critic). Without touch: 46 × 5 = **230**
+  > (actor). We worked this out first, then read the size of each network's first layer from the saved
+  > `model_0.pt`, and the two matched. Predict first, then run, then compare.
+
 
 | Problem | Cause | Solution |
 |---|---|---|

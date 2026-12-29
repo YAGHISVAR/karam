@@ -110,7 +110,15 @@ env -u PYTHONPATH venvs/isaaclab/bin/python sim/lab.py random_agent --task Isaac
 | Cube position | Needs the overhead camera |
 | Target position | Yes, we choose it |
 | Jaw positions | Yes, calculated from the joint angles |
-| Jaw touch force | No, so only the critic will get it |
+| Jaw touch force | No, so only the critic gets it in our version |
+
+Our version is `Karam-Lift-SO101`, in `sim/karam_lift.py`. The actor (used on the real arm) takes 230 inputs
+without touch force. The critic (used only in training) takes 260 with it. To train it gently on the cooler
+CPU cores of this laptop:
+
+```bash
+taskset -c 12-19 nice -n 15 env -u PYTHONPATH venvs/isaaclab/bin/python sim/lab.py train --rl_library rsl_rl --task Karam-Lift-SO101 --num_envs 64 --max_iterations 300
+```
 
 ## Problems
 
