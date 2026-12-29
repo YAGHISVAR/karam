@@ -125,6 +125,30 @@ between the arms.
 The results go to `robot/calibration/follower.json` and `leader.json`. To redo one, run
 the command again and type `c` when asked.
 
+## Reset only the wrist_roll zero
+
+`wrist_roll` (ID 5) turns all the way round, so its zero has to be set by hand. This keeps the
+other five joints as they are. Do it on both arms, one after the other.
+
+![Correct wrist_roll zero for both arms](images/wrist_roll_zero.png)
+
+1. Plug in the arm's own supply (leader 5 V, follower 12 V) and its USB. Teleoperation must be off.
+2. Hold the arm with the hand pointing straight forward. Turn only the wrist to match the picture:
+   - Follower: moving jaw on top, fixed jaw below.
+   - Leader: handle hanging straight down, trigger on top.
+3. Run the command, then press Enter while holding the wrist still:
+
+   ```bash
+   robot/arm zero-wrist follower
+   ```
+
+   ```bash
+   robot/arm zero-wrist leader
+   ```
+
+The picture is drawn from the official models by `sim/draw_wrist_zero.py`, so the real arms and the
+simulated arm share the same zero.
+
 ## 6. Teleoperate
 
 **Put both arms in roughly the same pose first**, because the follower moves to the

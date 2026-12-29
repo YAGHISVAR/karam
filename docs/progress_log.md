@@ -23,15 +23,24 @@ and solution.
 - Built `robot/arm mirror`: the simulated arm copies the real follower, moved by hand with the
   motors off. Tested with made-up joint data only (final pose matched exactly); the follower was
   not plugged in.
-- Next: use it to check joint directions and zero positions on the real arm, then build the cube
+- Decided to set the `wrist_roll` zero again on both arms before the mirror check. Added
+  `robot/arm zero-wrist`, which changes only motor ID 5, and a picture of the correct pose drawn
+  from the official models. Tested on a pretend motor only; the arms were not plugged in.
+- After that: use the mirror to check joint directions and zero positions on the real arm, then build the cube
   task.
+- Changed the commit email to GitHub's noreply address in all 19 commits, after making a backup.
+  Files, dates and messages are unchanged; only the commit IDs are new.
+- Created a private GitHub repository, `YAGHISVAR/fyp_rl`, and pushed `main` to it. Checked first
+  for secrets, personal email addresses and large files; none were found.
 
 | Problem | Cause | Solution |
 |---|---|---|
 | Isaac Lab install stopped at once: `missing field lock-version` | Our mistake: the line was deleted from `sim/pylock.toml` while editing its header | Restored `lock-version = "1.0"` and ran the install again |
 | First Cartpole test was cut off during startup | The desktop app running it was closed | Ran it again; it passed |
 | `nvidia-smi`: `Driver/library version mismatch` | Ubuntu's automatic update installed driver 595.112 while 595.84 was still loaded | Restarted the laptop |
+| `wrist_roll` zero not trusted on either arm | On 27 December it was lined up by eye between the two arms, not against a reference | To do: reset both with `robot/arm zero-wrist`, matching the picture |
 | NVIDIA's SO-101 files were saved in long, nested folders with extra cache files | Isaac Lab's download function stores files in its own cache layout | `sim/get_so101.py` now downloads to a temporary folder and copies only the model into `models/so101/usd/` |
+| Personal email address was stored in every commit | Git was set up with it, and GitHub shows commit emails | Before the first push, rewrote all 19 commits with GitHub's private noreply address and set it for this repository |
 
 ## 2026-12-28
 
