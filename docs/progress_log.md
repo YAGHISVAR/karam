@@ -47,6 +47,7 @@ and solution.
   follower 33 to 36 C (`wrist_roll` 35 C, against 46 C when it was stuck on 27 December), leader
   28 to 29 C. The run lasted under 2 minutes, so the 5-minute temperature test is still to do.
   The follower's wrist turned the same way as the leader's, so the new zeros work in teleoperation.
+- The 5-minute `teleop` run stopped after 5 seconds because the follower's motors stopped answering.
 - Next: pick up the cube and place it in the box by teleoperation.
 
 | Problem | Cause | Solution |
@@ -58,6 +59,7 @@ and solution.
 | NVIDIA's SO-101 files were saved in long, nested folders with extra cache files | Isaac Lab's download function stores files in its own cache layout | `sim/get_so101.py` now downloads to a temporary folder and copies only the model into `models/so101/usd/` |
 | Personal email address was stored in every commit | Git was set up with it, and GitHub shows commit emails | Before the first push, rewrote all 19 commits with GitHub's private noreply address and set it for this repository |
 | First mirror check had no recorded movement for `wrist_roll` or the gripper | Not confirmed: they were not moved, or moved earlier than the 1,000 readings kept | Moved both again; the recorded angles then showed the movement and both matched |
+| 5-minute `teleop` stopped after 5 seconds: `motor 1: Operation timed out` | Not confirmed. All 12 motors on both arms were silent afterwards while both USB links stayed connected, so motor power to both arms is suspected | To do: check the shared socket or power strip and both supplies, then run `robot/arm check` on both arms |
 | Renaming the folder would break both Python environments | They store the full folder path in their scripts and links | Replaced the old path in 119 files and 3 links, then tested both environments |
 
 ## 2026-12-28
