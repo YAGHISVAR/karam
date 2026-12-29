@@ -113,11 +113,20 @@ env -u PYTHONPATH venvs/isaaclab/bin/python sim/lab.py random_agent --task Isaac
 | Jaw touch force | No, so only the critic gets it in our version |
 
 Our version is `Karam-Lift-SO101`, in `sim/karam_lift.py`. The actor (used on the real arm) takes 230 inputs
-without touch force. The critic (used only in training) takes 260 with it. To train it gently on the cooler
-CPU cores of this laptop:
+without touch force. The critic (used only in training) takes 260 with it.
+
+Training heats this laptop to 90 °C, so train like this. First set the fans to full speed, in a terminal of
+their own. They go back to automatic when the training ends:
 
 ```bash
-taskset -c 12-19 nice -n 15 env -u PYTHONPATH venvs/isaaclab/bin/python sim/lab.py train --rl_library rsl_rl --task Karam-Lift-SO101 --num_envs 64 --max_iterations 300
+sudo sim/max_fans.sh
+```
+
+Then train. `cool_run.py` uses the slower CPU cores and pauses the training when it gets hot (CPU average 85 °C
+over 5 s, CPU 95 °C at any moment, or GPU 80 °C). It continues from the same step at 65 °C (GPU 60 °C):
+
+```bash
+python3 sim/cool_run.py env -u PYTHONPATH venvs/isaaclab/bin/python sim/lab.py train --rl_library rsl_rl --task Karam-Lift-SO101 --num_envs 64 --max_iterations 300
 ```
 
 ## Problems
