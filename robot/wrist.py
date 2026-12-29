@@ -1,7 +1,7 @@
 """Where the wrist_roll motor's raw encoder jumps between 4095 and 0, and whether a zero is safe.
 
-The motor may turn the long way round to cross that jump, so the jump has to lie in the 40 degrees
-the wrist cannot reach. Raw positions here are the encoder's own, without the homing offset.
+The motor may turn the long way round to cross that jump, so the jump has to lie in the
+24 degrees the wrist cannot reach. Raw positions here are the encoder's own, without the homing offset.
 Run as: wrist.py CALIBRATION.json   Exits with 1 if the saved zero is unsafe.
 """
 
@@ -12,6 +12,7 @@ JOINT = "wrist_roll"
 STEPS = 4096  # encoder steps per turn
 MIDDLE = 2047  # the reading that means 0 degrees, once the homing offset is applied
 LOW, HIGH = -157.2, 162.8  # end stops in degrees from zero, from the official SO-101 model
+PLAY = 8.0  # degrees a real arm turns past each of them: the leader's stops are 336 apart, not 320
 MARGIN = 2.0  # degrees to keep between an end stop and the jump
 
 
@@ -24,8 +25,8 @@ def degrees(steps_: float) -> float:
 
 
 # Raw positions the zero may have, and the best one to aim for when fitting the motor.
-SAFE_MIN = steps(MARGIN - LOW)
-SAFE_MAX = STEPS - 1 - steps(HIGH + MARGIN)
+SAFE_MIN = steps(MARGIN + PLAY - LOW)
+SAFE_MAX = STEPS - 1 - steps(HIGH + PLAY + MARGIN)
 TARGET = (SAFE_MIN + SAFE_MAX) // 2
 
 

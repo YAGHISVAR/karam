@@ -11,10 +11,10 @@ from pathlib import Path
 
 from lerobot.motors import Motor, MotorNormMode, SerialMotorsBus
 
-from wrist import HIGH, JOINT, LOW, MIDDLE, STEPS, TARGET, degrees, raw, steps, verdict
+from wrist import HIGH, JOINT, LOW, MIDDLE, PLAY, STEPS, TARGET, degrees, raw, steps, verdict
 
-SPAN = HIGH - LOW  # degrees between the end stops
-TOLERANCE = 10  # degrees
+SPAN = HIGH - LOW  # degrees between the end stops in the official model
+TOLERANCE = 6  # degrees
 
 
 def record(read, stopped) -> tuple[int, int, int]:
@@ -39,12 +39,13 @@ def report(first: int, low: int, high: int, saved_zero: int, driven: bool) -> No
     span = degrees(high - low)
     if driven:
         print(f"\nSaved zero. {verdict(saved_zero)}")
+    print(f"\nTurned {span:.0f} degrees, from raw {(first + low) % STEPS} to {(first + high) % STEPS}.")
     if span < SPAN - TOLERANCE:
-        print(f"\nThe wrist turned {span:.0f} degrees, but its end stops are {SPAN:.0f} apart. "
+        print(f"Its end stops are at least {SPAN:.0f} degrees apart. "
               "Turn it gently to both stops to find the zero.")
         return
-    if span > SPAN + TOLERANCE:
-        print(f"\nThe wrist turned {span:.0f} degrees, further than the end stops should allow ({SPAN:.0f}). "
+    if span > SPAN + 2 * PLAY + TOLERANCE:
+        print("That is further than the end stops should allow. "
               "They did not stop it, so they cannot give the zero. Set it from the picture instead.")
         if driven:
             print(f"If the hand is off the motor: turn the motor to raw {TARGET}, then fit the hand.")
@@ -52,7 +53,6 @@ def report(first: int, low: int, high: int, saved_zero: int, driven: bool) -> No
     # Use both stops, so that a small error in the span is shared between them.
     zero = (first + (low + steps(-LOW) + high - steps(HIGH)) // 2) % STEPS
     off = degrees((saved_zero - zero + STEPS // 2) % STEPS - STEPS // 2)
-    print(f"\nEnd stops {span:.0f} degrees apart, at raw {(first + low) % STEPS} and {(first + high) % STEPS}.")
     print(f"Zero from the end stops. {verdict(zero)}" if driven else f"Zero from the end stops: raw {zero}.")
     print(f"The saved zero is {off:+.1f} degrees from it.")
 
